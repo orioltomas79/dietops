@@ -1,0 +1,126 @@
+.panel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 60px;
+}
+
+.heading {
+  min-width: 400px;
+  text-align: center;
+}
+
+.eyebrow {
+  min-height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 9px;
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+/* Intl returns lowercase Spanish names ("martes", "18 de noviembre"). */
+.title::first-letter,
+.weekday::first-letter {
+  text-transform: uppercase;
+}
+
+.todayBadge {
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: white;
+  background: var(--green);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.navButton {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--green);
+  background: rgba(255, 254, 250, 0.7);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.navButton:hover {
+  transform: translateY(-2px);
+  border-color: var(--sage);
+  background: var(--paper);
+  box-shadow: 0 7px 20px rgba(29, 64, 48, 0.08);
+}
+
+.navButton:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.previous {
+  justify-self: start;
+}
+
+.next {
+  justify-self: end;
+}
+
+@media (max-width: 800px) {
+  .panel {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 12px;
+    margin-bottom: 48px;
+  }
+
+  .heading {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .navButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .panel {
+    margin-bottom: 44px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .navButton {
+    min-height: 46px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}

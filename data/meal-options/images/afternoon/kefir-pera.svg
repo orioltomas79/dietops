@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Kéfir con pera y almendras">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2ede1"/>
+      <stop offset="100%" stop-color="#e4dac5"/>
+    </linearGradient>
+    <radialGradient id="yogurt" cx="45%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2ece0"/>
+    </radialGradient>
+    <linearGradient id="pearSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b5c95c"/>
+      <stop offset="100%" stop-color="#87a63c"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <circle cx="118" cy="108" r="64" fill="#e0d3b9" opacity="0.6"/>
+  <!-- Bowl shadow -->
+  <ellipse cx="268" cy="242" rx="138" ry="132" fill="#261f14" opacity="0.1"/>
+  <!-- Bowl -->
+  <circle cx="262" cy="232" r="130" fill="#c9bca4"/>
+  <circle cx="262" cy="232" r="118" fill="#fffdf8"/>
+  <circle cx="262" cy="232" r="105" fill="url(#yogurt)"/>
+  <!-- Kefir swirl -->
+  <path d="M188 220 C205 168, 298 164, 326 212 C340 250, 304 298, 250 296" fill="none" stroke="#e5ded0" stroke-width="5" stroke-linecap="round"/>
+  <!-- Pear slices in bowl -->
+  <g>
+    <path d="M210 184 C232 166, 266 174, 276 202 L222 232 C202 218, 198 196, 210 184 Z" fill="#f7f2d4" stroke="#99b547" stroke-width="5"/>
+    <path d="M250 174 C276 162, 306 178, 310 208 L252 226 C236 208, 236 184, 250 174 Z" fill="#faf6de" stroke="#99b547" stroke-width="5"/>
+    <path d="M286 198 C312 194, 336 216, 330 246 L272 252 C264 232, 270 206, 286 198 Z" fill="#f7f2d4" stroke="#99b547" stroke-width="5"/>
+  </g>
+  <!-- Whole roasted almonds -->
+  <g fill="#b5783d" stroke="#7d4f22" stroke-width="2">
+    <ellipse cx="234" cy="264" rx="18" ry="10" transform="rotate(-24 234 264)"/>
+    <ellipse cx="272" cy="276" rx="18" ry="10" transform="rotate(14 272 276)"/>
+    <ellipse cx="212" cy="242" rx="16" ry="9" transform="rotate(32 212 242)"/>
+    <ellipse cx="302" cy="272" rx="17" ry="9.5" transform="rotate(-18 302 272)"/>
+    <ellipse cx="256" cy="248" rx="16" ry="9" transform="rotate(-8 256 248)"/>
+  </g>
+  <!-- Whole pear on right-upper side -->
+  <g transform="translate(442 192) rotate(12)">
+    <ellipse cx="4" cy="14" rx="44" ry="56" fill="#261f14" opacity="0.1"/>
+    <path d="M0 -54 C16 -54, 24 -36, 26 -18 C42 -4, 48 20, 40 42 C30 62, -30 62, -40 42 C-48 20, -42 -4, -26 -18 C-24 -36, -16 -54, 0 -54 Z" fill="url(#pearSkin)"/>
+    <ellipse cx="-14" cy="14" rx="10" ry="22" fill="#d3e384" opacity="0.45"/>
+    <path d="M0 -54 C2 -66, 8 -74, 14 -76" fill="none" stroke="#6b4b2a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M4 -64 C16 -74, 34 -70, 32 -58 C22 -52, 10 -56, 4 -64 Z" fill="#498758"/>
+  </g>
+</svg>

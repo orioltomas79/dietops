@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Pollo con garbanzos y verduras">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6efe3"/>
+      <stop offset="100%" stop-color="#e8d9c4"/>
+    </linearGradient>
+    <linearGradient id="chicken" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3b16d"/>
+      <stop offset="100%" stop-color="#c2833d"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Main plate -->
+  <ellipse cx="290" cy="236" rx="162" ry="152" fill="#2a1f14" opacity="0.1"/>
+  <circle cx="284" cy="226" r="152" fill="#fffdf8" stroke="#dcd1c1" stroke-width="4"/>
+  <circle cx="284" cy="226" r="124" fill="#fbf8f2"/>
+  <!-- Extra carrot rounds and garlic upper-left -->
+  <circle cx="214" cy="178" r="16" fill="#e67e2c"/><circle cx="214" cy="178" r="7" fill="#f3a659"/>
+  <circle cx="190" cy="206" r="15" fill="#e67e2c"/><circle cx="190" cy="206" r="7" fill="#f3a659"/>
+  <path d="M232 204 C222 196, 224 182, 236 178 C248 182, 250 196, 240 204 Z" fill="#f4eee0" stroke="#cbbd9e" stroke-width="2"/>
+  <!-- Chickpeas lower-left -->
+  <g fill="#e4c27c" stroke="#ba9349" stroke-width="2">
+    <circle cx="218" cy="264" r="13"/><circle cx="244" cy="278" r="14"/><circle cx="272" cy="284" r="13"/>
+    <circle cx="232" cy="242" r="13"/><circle cx="258" cy="256" r="14"/><circle cx="286" cy="262" r="13"/>
+    <circle cx="204" cy="242" r="12"/>
+  </g>
+  <!-- Roasted eggplant slices & carrot coins on right -->
+  <g>
+    <ellipse cx="348" cy="248" rx="32" ry="22" fill="#64366b" transform="rotate(-14 348 248)"/>
+    <ellipse cx="348" cy="248" rx="25" ry="16" fill="#ede4d2" transform="rotate(-14 348 248)"/>
+    <ellipse cx="326" cy="282" rx="28" ry="19" fill="#64366b" transform="rotate(16 326 282)"/>
+    <ellipse cx="326" cy="282" rx="21" ry="13" fill="#ede4d2" transform="rotate(16 326 282)"/>
+    <!-- Carrot rounds -->
+    <circle cx="358" cy="204" r="17" fill="#e67e2c"/><circle cx="358" cy="204" r="8" fill="#f3a659"/>
+    <circle cx="324" cy="216" r="16" fill="#e67e2c"/><circle cx="324" cy="216" r="7" fill="#f3a659"/>
+    <circle cx="372" cy="232" r="15" fill="#e67e2c"/><circle cx="372" cy="232" r="7" fill="#f3a659"/>
+  </g>
+  <!-- Sauteed chicken cubes -->
+  <g fill="url(#chicken)" stroke="#9e6427" stroke-width="2">
+    <rect x="244" y="156" width="44" height="34" rx="12" transform="rotate(-12 266 173)"/>
+    <rect x="290" y="160" width="46" height="34" rx="12" transform="rotate(10 313 177)"/>
+    <rect x="262" y="192" width="46" height="34" rx="12" transform="rotate(-4 285 209)"/>
+  </g>
+  <!-- Onion rings -->
+  <circle cx="294" cy="236" r="15" fill="none" stroke="#d8b9cf" stroke-width="3.5"/>
+  <circle cx="240" cy="206" r="13" fill="none" stroke="#d8b9cf" stroke-width="3"/>
+</svg>

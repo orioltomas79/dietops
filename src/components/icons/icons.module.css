@@ -1,0 +1,13 @@
+.left {
+  transition: transform 180ms ease;
+}
+
+.right {
+  transform: rotate(180deg);
+  transition: transform 180ms ease;
+}
+
+.down {
+  transform: rotate(270deg);
+  transition: transform 180ms ease;
+}

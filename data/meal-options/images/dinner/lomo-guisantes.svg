@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Lomo de cerdo a la plancha con guisantes y zanahoria hervidos">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7ece8"/>
+      <stop offset="100%" stop-color="#d5dfd8"/>
+    </linearGradient>
+    <linearGradient id="pork" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4936a"/>
+      <stop offset="100%" stop-color="#ad6843"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Main plate -->
+  <ellipse cx="290" cy="236" rx="162" ry="152" fill="#18382d" opacity="0.12"/>
+  <circle cx="284" cy="226" r="152" fill="#fffdf8" stroke="#c8d6cd" stroke-width="4"/>
+  <circle cx="284" cy="226" r="124" fill="#f9faf7"/>
+  <!-- Green peas -->
+  <g fill="#5ea348" stroke="#3c752d" stroke-width="1.5">
+    <circle cx="204" cy="248" r="11"/><circle cx="226" cy="264" r="11"/><circle cx="250" cy="276" r="11"/>
+    <circle cx="276" cy="284" r="11"/><circle cx="216" cy="280" r="11"/><circle cx="240" cy="292" r="11"/>
+    <circle cx="236" cy="242" r="11"/><circle cx="262" cy="252" r="11"/><circle cx="288" cy="260" r="11"/>
+  </g>
+  <!-- Boiled carrot rounds on right -->
+  <g>
+    <circle cx="346" cy="224" r="17" fill="#e67e2c"/><circle cx="346" cy="224" r="8" fill="#f3a659"/>
+    <circle cx="374" cy="226" r="15" fill="#e67e2c"/><circle cx="374" cy="226" r="7" fill="#f3a659"/>
+    <circle cx="332" cy="272" r="17" fill="#e67e2c"/><circle cx="332" cy="272" r="8" fill="#f3a659"/>
+    <circle cx="364" cy="262" r="16" fill="#e67e2c"/><circle cx="364" cy="262" r="7" fill="#f3a659"/>
+    <circle cx="304" cy="286" r="15" fill="#e67e2c"/><circle cx="304" cy="286" r="7" fill="#f3a659"/>
+  </g>
+  <!-- Two seared pork loin medallions -->
+  <g transform="translate(268 178) rotate(-10)">
+    <ellipse cx="-28" cy="6" rx="48" ry="30" fill="url(#pork)" stroke="#854b2c" stroke-width="2.5"/>
+    <ellipse cx="28" cy="4" rx="50" ry="32" fill="url(#pork)" stroke="#854b2c" stroke-width="2.5"/>
+    <g stroke="#784224" stroke-width="3.5" stroke-linecap="round" opacity="0.6">
+      <line x1="-42" y1="-8" x2="-24" y2="20"/>
+      <line x1="12" y1="-12" x2="32" y2="20"/>
+      <line x1="36" y1="-10" x2="54" y2="18"/>
+    </g>
+  </g>
+  <!-- Olive oil drizzle -->
+  <g fill="#c3cf4a" opacity="0.8">
+    <circle cx="246" cy="262" r="3.5"/><circle cx="356" cy="250" r="3.5"/><circle cx="222" cy="290" r="3"/>
+  </g>
+</svg>

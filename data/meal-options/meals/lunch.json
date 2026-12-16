@@ -1,0 +1,30 @@
+{
+  "$schema": "../meal-options.schema.json",
+  "options": [
+    {
+      "id": "salmon-garbanzos",
+      "title": "Salmón con garbanzos y ensalada de tomate, pepino y zanahoria",
+      "description": "Salmón (150 g), garbanzos (150 g), tomate (1 unidad), pepino (1 unidad), zanahoria (80 g), AOVE (10 g) y kiwi (1 unidad)."
+    },
+    {
+      "id": "lentejas-merluza",
+      "title": "Lentejas cocidas con merluza fresca",
+      "description": "Merluza fresca (180 g), lentejas cocidas (200 g), crema de verduras (250 g), AOVE (10 g) y naranja (1 unidad)."
+    },
+    {
+      "id": "salmon-arroz",
+      "title": "Salmón con arroz integral y crema de calabaza",
+      "description": "Salmón (150 g), arroz integral de microondas (1 vasito de 125 g), crema de calabaza (250 g) y naranja (1 unidad)."
+    },
+    {
+      "id": "pollo-garbanzos",
+      "title": "Pollo con garbanzos y verduras",
+      "description": "Pollo (140-150 g), garbanzos (150-200 g), berenjena (150 g), zanahoria (100 g), cebolla (50 g), ajo (1 diente) y naranja (1 unidad)."
+    },
+    {
+      "id": "hamburguesa-arroz",
+      "title": "Hamburguesa de ternera con arroz integral y ensalada de tomate, pepino y zanahoria",
+      "description": "Hamburguesa de ternera a la plancha (150 g), arroz integral de microondas (1 vasito de 125 g), tomate (1 unidad), pepino (1 unidad), zanahoria (80 g), AOVE (10 g) y naranja (1 unidad)."
+    }
+  ]
+}

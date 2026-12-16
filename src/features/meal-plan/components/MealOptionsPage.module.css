@@ -1,0 +1,89 @@
+.title,
+.section h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin-top: 20px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: rgba(225, 238, 229, 0.56);
+}
+
+.filterButton {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 11px;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.filterButton:hover {
+  color: var(--green);
+}
+
+.filterButton[aria-pressed='true'] {
+  color: var(--green);
+  background: var(--paper);
+  box-shadow: 0 3px 12px rgba(29, 64, 48, 0.09);
+}
+
+.filterButton:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.count {
+  min-width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(47, 111, 84, 0.12);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.filterButton[aria-pressed='true'] .count {
+  color: white;
+  background: var(--green);
+}
+
+.section {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+@media (max-width: 620px) {
+  .filters {
+    display: flex;
+    width: 100%;
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .filterButton {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 13px;
+  }
+}

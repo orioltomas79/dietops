@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Verduras al horno con salsa romesco y pollo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eee7e0"/>
+      <stop offset="100%" stop-color="#ddd1c4"/>
+    </linearGradient>
+    <linearGradient id="chicken" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3b16d"/>
+      <stop offset="100%" stop-color="#c3843e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Main plate -->
+  <ellipse cx="270" cy="236" rx="162" ry="152" fill="#2a1d14" opacity="0.12"/>
+  <circle cx="264" cy="226" r="152" fill="#fffdf8" stroke="#d6ccc1" stroke-width="4"/>
+  <circle cx="264" cy="226" r="124" fill="#faf8f4"/>
+  <!-- Roasted eggplant slices -->
+  <g>
+    <ellipse cx="190" cy="236" rx="32" ry="21" fill="#63366a" transform="rotate(-18 190 236)"/>
+    <ellipse cx="190" cy="236" rx="24" ry="14" fill="#e6d6b8" transform="rotate(-18 190 236)"/>
+    <ellipse cx="214" cy="282" rx="30" ry="19" fill="#63366a" transform="rotate(14 214 282)"/>
+    <ellipse cx="214" cy="282" rx="22" ry="12" fill="#e6d6b8" transform="rotate(14 214 282)"/>
+  </g>
+  <!-- Red pepper strips -->
+  <g fill="none" stroke="#d94532" stroke-width="12" stroke-linecap="round">
+    <path d="M250 262 C266 252, 284 266, 280 286"/>
+    <path d="M286 250 C302 244, 318 258, 312 278"/>
+  </g>
+  <!-- Asparagus spears -->
+  <g stroke-linecap="round">
+    <line x1="318" y1="196" x2="368" y2="240" stroke="#5e9a45" stroke-width="9"/>
+    <line x1="308" y1="210" x2="356" y2="254" stroke="#6aa94f" stroke-width="9"/>
+    <line x1="324" y1="182" x2="374" y2="224" stroke="#5e9a45" stroke-width="9"/>
+  </g>
+  <g fill="#3f7a35"><circle cx="318" cy="196" r="6"/><circle cx="308" cy="210" r="6"/><circle cx="324" cy="182" r="6"/></g>
+  <!-- Roasted onion rings -->
+  <circle cx="246" cy="300" r="14" fill="none" stroke="#c9a37a" stroke-width="4"/>
+  <circle cx="300" cy="296" r="12" fill="none" stroke="#c9a37a" stroke-width="4"/>
+  <!-- Grilled chicken -->
+  <g transform="translate(244 176) rotate(-10)">
+    <path d="M-62 6 C-64 -22, -28 -36, 14 -30 C52 -24, 68 -4, 60 20 C52 38, 10 38, -26 30 C-52 26, -60 18, -62 6 Z" fill="url(#chicken)"/>
+    <g stroke="#8e5822" stroke-width="3.6" stroke-linecap="round" opacity="0.62">
+      <line x1="-34" y1="-18" x2="-18" y2="20"/>
+      <line x1="-6" y1="-20" x2="12" y2="22"/>
+      <line x1="22" y1="-18" x2="38" y2="18"/>
+    </g>
+  </g>
+  <!-- Romesco sauce bowl -->
+  <g transform="translate(486 128)">
+    <circle cx="3" cy="5" r="46" fill="#2a1d14" opacity="0.1"/>
+    <circle cx="0" cy="0" r="44" fill="#fffdf8" stroke="#d6ccc1" stroke-width="3"/>
+    <circle cx="0" cy="0" r="34" fill="#c4532f"/>
+    <g fill="#9c3a1f" opacity="0.7"><circle cx="-10" cy="-8" r="3"/><circle cx="8" cy="6" r="3"/><circle cx="12" cy="-12" r="2.5"/><circle cx="-6" cy="12" r="2.5"/></g>
+  </g>
+</svg>

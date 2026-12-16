@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Kéfir con arándanos y nueces">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3ece0"/>
+      <stop offset="100%" stop-color="#e5d9c5"/>
+    </linearGradient>
+    <radialGradient id="kefir" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#efeae1"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <circle cx="485" cy="95" r="68" fill="#dfd0b8" opacity="0.65"/>
+  <!-- Main bowl shadow -->
+  <ellipse cx="295" cy="236" rx="146" ry="140" fill="#251d13" opacity="0.11"/>
+  <!-- Ceramic bowl -->
+  <circle cx="290" cy="226" r="138" fill="#cbbda6"/>
+  <circle cx="290" cy="226" r="126" fill="#fffdf8"/>
+  <circle cx="290" cy="226" r="112" fill="url(#kefir)"/>
+  <!-- Creamy kefir swirl -->
+  <path d="M210 218 C222 158, 326 150, 354 205 C374 252, 330 310, 272 302 C226 296, 214 256, 238 232" fill="none" stroke="#e3dcd0" stroke-width="5" stroke-linecap="round"/>
+  <!-- Blueberry clusters -->
+  <g>
+    <circle cx="242" cy="186" r="17" fill="#3a4c84"/><circle cx="236" cy="180" r="5" fill="#6b80bd" opacity="0.7"/>
+    <circle cx="272" cy="176" r="18" fill="#2d3c6b"/><circle cx="266" cy="170" r="5" fill="#5e73b0" opacity="0.7"/>
+    <circle cx="256" cy="208" r="16" fill="#415591"/><circle cx="251" cy="203" r="4.5" fill="#778cc7" opacity="0.7"/>
+    <circle cx="222" cy="212" r="15" fill="#314175"/><circle cx="218" cy="207" r="4" fill="#657ab5" opacity="0.7"/>
+    <circle cx="326" cy="242" r="17" fill="#34457a"/><circle cx="320" cy="236" r="5" fill="#687db8" opacity="0.7"/>
+    <circle cx="348" cy="218" r="15" fill="#2b3966"/><circle cx="343" cy="213" r="4" fill="#5e72ad" opacity="0.7"/>
+    <circle cx="298" cy="268" r="16" fill="#3c4f8a"/><circle cx="292" cy="262" r="4.5" fill="#7084bf" opacity="0.7"/>
+    <circle cx="266" cy="276" r="14" fill="#2f3f70"/><circle cx="261" cy="271" r="4" fill="#6277b2" opacity="0.7"/>
+  </g>
+  <!-- Walnuts -->
+  <g fill="#9d6a3a" stroke="#6c4521" stroke-width="2.2">
+    <path d="M294 202 C284 186, 312 178, 320 192 C332 182, 348 196, 336 212 C342 228, 318 236, 310 222 C298 230, 282 216, 294 202 Z"/>
+    <path d="M226 248 C216 234, 240 228, 248 240 C258 230, 272 242, 262 256 C268 270, 246 276, 240 264 C228 272, 216 260, 226 248 Z"/>
+  </g>
+  <!-- Mint leaves -->
+  <path d="M276 232 C286 212, 312 210, 314 226 C302 238, 286 242, 276 232 Z" fill="#3e8255"/>
+  <path d="M276 232 C264 218, 272 198, 286 202 C290 216, 286 228, 276 232 Z" fill="#529a69"/>
+  <!-- Stray blueberries on table left -->
+  <circle cx="122" cy="285" r="13" fill="#334478"/><circle cx="118" cy="281" r="3.5" fill="#6b80bd" opacity="0.7"/>
+  <circle cx="144" cy="306" r="11" fill="#2b3a69"/><circle cx="140" cy="303" r="3" fill="#5e73b0" opacity="0.7"/>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Skyr con avena, naranja y nueces, y huevo duro">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf3df"/>
+      <stop offset="100%" stop-color="#f2e2be"/>
+    </linearGradient>
+    <radialGradient id="bowlGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f3eee3"/>
+    </radialGradient>
+    <radialGradient id="skyr" cx="45%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ece8e0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <circle cx="105" cy="95" r="70" fill="#f7e7c2" opacity="0.7"/>
+  <ellipse cx="265" cy="245" rx="142" ry="136" fill="#2b2113" opacity="0.1"/>
+  <!-- Skyr bowl -->
+  <circle cx="260" cy="235" r="134" fill="#d8cbb4"/>
+  <circle cx="260" cy="235" r="124" fill="url(#bowlGrad)"/>
+  <circle cx="260" cy="235" r="110" fill="url(#skyr)"/>
+  <path d="M180 220 C205 170, 290 165, 325 210 C345 245, 310 305, 255 305 C210 305, 195 270, 215 245" fill="none" stroke="#e2ddd2" stroke-width="5" stroke-linecap="round"/>
+  <!-- Oats cluster -->
+  <g fill="#d6b47a" stroke="#b58d4f" stroke-width="1.2">
+    <ellipse cx="215" cy="195" rx="11" ry="6" transform="rotate(-25 215 195)"/>
+    <ellipse cx="235" cy="182" rx="10" ry="5.5" transform="rotate(15 235 182)"/>
+    <ellipse cx="255" cy="192" rx="11" ry="6" transform="rotate(-10 255 192)"/>
+    <ellipse cx="205" cy="215" rx="10" ry="5.5" transform="rotate(30 205 215)"/>
+    <ellipse cx="228" cy="210" rx="11" ry="6" transform="rotate(-35 228 210)"/>
+    <ellipse cx="246" cy="212" rx="10" ry="5.5" transform="rotate(20 246 212)"/>
+    <ellipse cx="218" cy="232" rx="10" ry="5.5" transform="rotate(-12 218 232)"/>
+  </g>
+  <!-- Banana slices -->
+  <g>
+    <circle cx="305" cy="200" r="22" fill="#f7df8c" stroke="#e2be58" stroke-width="2.5"/>
+    <circle cx="305" cy="200" r="14" fill="#fcf0bf"/>
+    <circle cx="305" cy="200" r="2" fill="#c9a552"/>
+    <circle cx="330" cy="236" r="21" fill="#f7df8c" stroke="#e2be58" stroke-width="2.5"/>
+    <circle cx="330" cy="236" r="13" fill="#fcf0bf"/>
+    <circle cx="330" cy="236" r="2" fill="#c9a552"/>
+  </g>
+  <!-- Orange segments -->
+  <g fill="#f5952a" stroke="#e07a12" stroke-width="2">
+    <path d="M268 262 C285 250, 312 256, 318 276 C300 284, 280 280, 268 262 Z"/>
+    <path d="M262 278 C278 276, 298 292, 294 310 C276 310, 262 296, 262 278 Z"/>
+    <path d="M300 268 C318 262, 336 272, 340 288 C324 296, 306 288, 300 268 Z"/>
+  </g>
+  <!-- Walnuts -->
+  <g fill="#9e6b3b" stroke="#6e4722" stroke-width="2">
+    <path d="M210 265 C200 252, 222 246, 228 258 C236 248, 250 258, 240 272 C245 286, 224 292, 220 280 C210 288, 198 276, 210 265 Z"/>
+    <path d="M250 238 C244 229, 260 225, 264 233 C272 227, 282 235, 274 245 C276 255, 262 259, 258 249 C250 255, 242 245, 250 238 Z"/>
+  </g>
+  <!-- Chia seeds -->
+  <g fill="#2f3a34">
+    <circle cx="272" cy="186" r="2.2"/><circle cx="284" cy="192" r="2"/><circle cx="268" cy="202" r="2.3"/>
+    <circle cx="282" cy="220" r="2"/><circle cx="292" cy="236" r="2.2"/><circle cx="236" cy="290" r="2.1"/>
+    <circle cx="222" cy="300" r="2"/><circle cx="196" cy="248" r="2.2"/><circle cx="188" cy="232" r="2"/>
+  </g>
+  <!-- Two boiled egg halves on side -->
+  <g transform="translate(436 150) rotate(-14)">
+    <ellipse cx="0" cy="5" rx="40" ry="50" fill="#2b2113" opacity="0.1"/>
+    <ellipse cx="0" cy="0" rx="38" ry="48" fill="#fffdf7" stroke="#e4dccb" stroke-width="3"/>
+    <circle cx="0" cy="8" r="20" fill="#f3b229"/>
+    <circle cx="-6" cy="2" r="5" fill="#ffd269" opacity="0.7"/>
+  </g>
+  <g transform="translate(480 236) rotate(10)">
+    <ellipse cx="0" cy="5" rx="40" ry="50" fill="#2b2113" opacity="0.1"/>
+    <ellipse cx="0" cy="0" rx="38" ry="48" fill="#fffdf7" stroke="#e4dccb" stroke-width="3"/>
+    <circle cx="0" cy="8" r="20" fill="#f3b229"/>
+    <circle cx="-6" cy="2" r="5" fill="#ffd269" opacity="0.7"/>
+  </g>
+  <!-- Orange slice -->
+  <g transform="translate(445 345)">
+    <circle cx="0" cy="4" r="40" fill="#2b2113" opacity="0.1"/>
+    <circle cx="0" cy="0" r="38" fill="#f08a1c"/>
+    <circle cx="0" cy="0" r="32" fill="#fbe2b8"/>
+    <circle cx="0" cy="0" r="28" fill="#f7a640"/>
+    <g stroke="#fbe2b8" stroke-width="2.5">
+      <line x1="0" y1="-28" x2="0" y2="28"/>
+      <line x1="-28" y1="0" x2="28" y2="0"/>
+      <line x1="-20" y1="-20" x2="20" y2="20"/>
+      <line x1="-20" y1="20" x2="20" y2="-20"/>
+    </g>
+    <circle cx="0" cy="0" r="4" fill="#fbe2b8"/>
+  </g>
+</svg>

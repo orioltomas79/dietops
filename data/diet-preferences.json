@@ -1,0 +1,14 @@
+{
+  "$schema": "./diet-preferences.schema.json",
+  "instructions": [
+    "En el nombre del alimento o usas el singular o el plural, pero no en unas comidas usas singular y en otras plural.",
+    "En el nombre de una comida no proporciones distintas alternativas. Por ejemplo no propongas Dorada/merluza.",
+    "No uses términos genéricos como \"Fruta\" en las comidas; especifica siempre el nombre exacto de la fruta.",
+    "Cuando se incluya pescado en la comida, prefiero pescado fresco frente a ahumado.",
+    "El pescado y el marisco solo deben incluirse en la comida de lunes a viernes.",
+    "La cena del lunes siempre es crema de verduras.",
+    "La cena del martes siempre es judías verdes con patata y zanahoria.",
+    "La cena del viernes siempre es verduras al horno: berenjena, pimiento rojo, espárrago y cebolla con salsa romesco.",
+    "La cena del domingo siempre es patata y boniato hervidos."
+  ]
+}

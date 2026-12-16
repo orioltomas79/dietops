@@ -1,0 +1,69 @@
+{
+  "$schema": "./diet-profile.schema.json",
+  "basics": {
+    "age": 47,
+    "sex": "male",
+    "heightCm": 183,
+    "weightKg": 74
+  },
+  "goals": {
+    "primary": [
+      "Longevidad",
+      "Energía",
+      "Rendimiento",
+      "Marcadores de salud"
+    ]
+  },
+  "activity": {
+    "workday": "Trabajo de escritorio, mayormente sentado (<5.000 pasos/día)",
+    "restDay": "Domingo: descanso completo"
+  },
+  "training": {
+    "fasted": true,
+    "startTime": "07:30",
+    "sessions": [
+      {
+        "days": ["lunes", "miércoles", "viernes"],
+        "type": "Fuerza (pesas)",
+        "durationMinutes": 30
+      },
+      {
+        "days": ["martes", "jueves", "sábado"],
+        "type": "Cardio (2 días Zona 2, 1 día HIIT)",
+        "durationMinutes": 45
+      }
+    ],
+    "recovery": [
+      {
+        "days": ["lunes", "miércoles", "viernes"],
+        "type": "Sauna",
+        "startTime": "08:00",
+        "durationMinutes": 15
+      }
+    ]
+  },
+  "schedule": {
+    "wakeUp": "07:00",
+    "bedtime": "23:00",
+    "meals": {
+      "breakfast": "09:00",
+      "lunch": "13:00",
+      "afternoon": "16:00",
+      "dinner": "20:30"
+    }
+  },
+  "routine": {
+    "eatingLocation": "En casa",
+    "batchCooking": true,
+    "hungerNotes": "Suele tener hambre sobre las 19:00"
+  },
+  "drinks": {
+    "habits": [
+      "500 ml de té verde en el desayuno",
+      "500 ml de té verde en la comida",
+      "250 ml de agua en la merienda",
+      "250 ml de agua en la cena"
+    ],
+    "notes": "Sin café ni alcohol"
+  }
+}

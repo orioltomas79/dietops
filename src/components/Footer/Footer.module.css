@@ -1,0 +1,16 @@
+.footer {
+  margin-top: auto;
+  padding: 26px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  background: rgba(255, 254, 250, 0.55);
+  font-size: 13px;
+}
+
+.icon {
+  color: var(--green);
+}

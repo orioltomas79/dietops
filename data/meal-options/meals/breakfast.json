@@ -1,0 +1,15 @@
+{
+  "$schema": "../meal-options.schema.json",
+  "options": [
+    {
+      "id": "skyr-avena",
+      "title": "Skyr con avena, naranja y nueces, y huevo duro",
+      "description": "Huevo duro (2 unidades), skyr (200 g), avena (40-50 g), chía (10 g), nueces (15 g), naranja (1 unidad) y plátano (1 unidad)."
+    },
+    {
+      "id": "pan-aguacate",
+      "title": "Pan integral con aguacate y huevo duro, y skyr con chía, kiwi y almendras",
+      "description": "Pan integral (2 tostadas), aguacate (½ unidad), huevo duro (2 unidades), skyr (100 g), chía (10 g), kiwi (1 unidad) y almendras (15 g)."
+    }
+  ]
+}

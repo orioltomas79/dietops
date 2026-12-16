@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Lomo de cerdo a la plancha con brócoli y coliflor hervidos y quinoa">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ede8e3"/>
+      <stop offset="100%" stop-color="#ddd3ca"/>
+    </linearGradient>
+    <linearGradient id="pork" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3b48f"/>
+      <stop offset="100%" stop-color="#c68a5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Main plate -->
+  <ellipse cx="290" cy="236" rx="162" ry="152" fill="#2a1d14" opacity="0.12"/>
+  <circle cx="284" cy="226" r="152" fill="#fffdf8" stroke="#d6ccc1" stroke-width="4"/>
+  <circle cx="284" cy="226" r="124" fill="#faf8f4"/>
+  <!-- Quinoa bed -->
+  <ellipse cx="226" cy="268" rx="66" ry="42" fill="#e6d5a8"/>
+  <g fill="#c9b06f">
+    <circle cx="196" cy="256" r="3"/><circle cx="210" cy="270" r="3"/><circle cx="226" cy="252" r="3"/>
+    <circle cx="242" cy="266" r="3"/><circle cx="258" cy="280" r="3"/><circle cx="214" cy="288" r="3"/>
+    <circle cx="232" cy="296" r="3"/><circle cx="252" cy="254" r="3"/><circle cx="186" cy="276" r="3"/>
+    <circle cx="270" cy="262" r="3"/><circle cx="200" cy="240" r="3"/><circle cx="238" cy="282" r="3"/>
+  </g>
+  <!-- Broccoli florets -->
+  <g transform="translate(350 252)">
+    <rect x="-7" y="8" width="14" height="24" rx="5" fill="#639a4b"/>
+    <circle cx="-13" cy="0" r="15" fill="#2d6e3e"/>
+    <circle cx="11" cy="-2" r="15" fill="#357d47"/>
+    <circle cx="0" cy="-13" r="15" fill="#3e8c51"/>
+  </g>
+  <g transform="translate(316 290)">
+    <rect x="-6" y="6" width="12" height="20" rx="4" fill="#639a4b"/>
+    <circle cx="-11" cy="0" r="13" fill="#357d47"/>
+    <circle cx="10" cy="-1" r="13" fill="#2d6e3e"/>
+    <circle cx="0" cy="-11" r="13" fill="#3e8c51"/>
+  </g>
+  <!-- Cauliflower florets -->
+  <g transform="translate(372 208)">
+    <rect x="-6" y="6" width="12" height="18" rx="4" fill="#d9dcc0"/>
+    <circle cx="-11" cy="0" r="13" fill="#f3eed9" stroke="#d8d0b3" stroke-width="1.5"/>
+    <circle cx="10" cy="-1" r="13" fill="#f6f1de" stroke="#d8d0b3" stroke-width="1.5"/>
+    <circle cx="0" cy="-11" r="13" fill="#faf6e6" stroke="#d8d0b3" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(384 270)">
+    <rect x="-5" y="5" width="10" height="16" rx="4" fill="#d9dcc0"/>
+    <circle cx="-9" cy="0" r="11" fill="#f3eed9" stroke="#d8d0b3" stroke-width="1.5"/>
+    <circle cx="9" cy="-1" r="11" fill="#f6f1de" stroke="#d8d0b3" stroke-width="1.5"/>
+    <circle cx="0" cy="-9" r="11" fill="#faf6e6" stroke="#d8d0b3" stroke-width="1.5"/>
+  </g>
+  <!-- Seared pork loin slices -->
+  <g transform="translate(286 172) rotate(-8)">
+    <rect x="-86" y="-22" width="54" height="48" rx="14" fill="url(#pork)"/>
+    <rect x="-30" y="-26" width="54" height="52" rx="14" fill="url(#pork)"/>
+    <rect x="26" y="-22" width="54" height="48" rx="14" fill="url(#pork)"/>
+    <g stroke="#8a5634" stroke-width="3" stroke-linecap="round" opacity="0.55">
+      <line x1="-74" y1="-10" x2="-46" y2="14"/>
+      <line x1="-18" y1="-14" x2="10" y2="14"/>
+      <line x1="38" y1="-10" x2="66" y2="14"/>
+    </g>
+  </g>
+</svg>

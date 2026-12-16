@@ -1,0 +1,15 @@
+{
+  "$schema": "../meal-options.schema.json",
+  "options": [
+    {
+      "id": "kefir-arandanos",
+      "title": "Kéfir con arándanos y nueces",
+      "description": "Kéfir (250 g), nueces (20 g) y arándanos (100-150 g)."
+    },
+    {
+      "id": "kefir-pera",
+      "title": "Kéfir con pera y almendras",
+      "description": "Kéfir (250 g), almendras (20 g) y pera (1 unidad)."
+    }
+  ]
+}

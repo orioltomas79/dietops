@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Salmón con arroz integral y crema de calabaza">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7ebe0"/>
+      <stop offset="100%" stop-color="#ebd5c3"/>
+    </linearGradient>
+    <linearGradient id="salmon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0835d"/>
+      <stop offset="100%" stop-color="#d85f3c"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Main plate -->
+  <ellipse cx="268" cy="242" rx="154" ry="146" fill="#2c1d13" opacity="0.1"/>
+  <circle cx="262" cy="232" r="144" fill="#fffdf8" stroke="#dfd3c3" stroke-width="4"/>
+  <circle cx="262" cy="232" r="118" fill="#fbf7f0"/>
+  <!-- Brown rice mound -->
+  <g>
+    <ellipse cx="220" cy="276" rx="68" ry="44" fill="#d9c099"/>
+    <ellipse cx="222" cy="268" rx="60" ry="38" fill="#e5d0ad"/>
+    <g fill="#b99869" opacity="0.7">
+      <ellipse cx="195" cy="262" rx="5" ry="2.5" transform="rotate(20 195 262)"/>
+      <ellipse cx="215" cy="252" rx="5" ry="2.5" transform="rotate(-15 215 252)"/>
+      <ellipse cx="238" cy="258" rx="5" ry="2.5" transform="rotate(30 238 258)"/>
+      <ellipse cx="204" cy="280" rx="5" ry="2.5" transform="rotate(-25 204 280)"/>
+      <ellipse cx="228" cy="276" rx="5" ry="2.5" transform="rotate(10 228 276)"/>
+      <ellipse cx="252" cy="272" rx="5" ry="2.5" transform="rotate(-20 252 272)"/>
+      <ellipse cx="220" cy="292" rx="5" ry="2.5" transform="rotate(15 220 292)"/>
+    </g>
+  </g>
+  <!-- Grilled salmon fillet -->
+  <g transform="translate(278 192) rotate(-14)">
+    <rect x="-76" y="-34" width="152" height="72" rx="22" fill="#2c1d13" opacity="0.14" transform="translate(4 6)"/>
+    <rect x="-76" y="-34" width="152" height="72" rx="22" fill="url(#salmon)"/>
+    <!-- White salmon marbling stripes -->
+    <g stroke="#f9bfa4" stroke-width="3.5" stroke-linecap="round" opacity="0.85">
+      <path d="M-54 -24 C-46 -2, -46 12, -52 28"/>
+      <path d="M-28 -26 C-20 -2, -20 14, -26 30"/>
+      <path d="M0 -26 C8 -2, 8 14, 2 30"/>
+      <path d="M28 -26 C36 -2, 36 14, 30 30"/>
+      <path d="M54 -22 C60 -2, 60 12, 54 26"/>
+    </g>
+    <!-- Dill / herbs -->
+    <path d="M-14 -6 L14 8 M-4 -10 L4 12" stroke="#2f6f54" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Pumpkin cream soup bowl top-right -->
+  <g transform="translate(454 152)">
+    <circle cx="4" cy="6" r="64" fill="#2c1d13" opacity="0.1"/>
+    <circle cx="0" cy="0" r="62" fill="#fffdf8" stroke="#d8ccb8" stroke-width="3"/>
+    <circle cx="0" cy="0" r="50" fill="#f08a1c"/>
+    <circle cx="0" cy="0" r="36" fill="#f59a2e" opacity="0.7"/>
+    <!-- Olive oil swirl -->
+    <path d="M-24 -6 C-12 -24, 18 -20, 22 4 C24 20, -6 26, -16 12" fill="none" stroke="#c7d457" stroke-width="4" stroke-linecap="round"/>
+    <!-- Pumpkin seeds -->
+    <g fill="#5f8a3a">
+      <ellipse cx="-8" cy="-26" rx="5" ry="2.5" transform="rotate(-20 -8 -26)"/>
+      <ellipse cx="14" cy="24" rx="5" ry="2.5" transform="rotate(30 14 24)"/>
+      <ellipse cx="-28" cy="16" rx="5" ry="2.5" transform="rotate(60 -28 16)"/>
+    </g>
+  </g>
+  <!-- Fresh orange slice on left -->
+  <g transform="translate(114 140)">
+    <circle cx="0" cy="0" r="34" fill="#ee8d24"/>
+    <circle cx="0" cy="0" r="28" fill="#fbd28b"/>
+    <circle cx="0" cy="0" r="24" fill="#f7a028"/>
+    <g stroke="#fbd28b" stroke-width="2.5">
+      <line x1="-24" y1="0" x2="24" y2="0"/><line x1="0" y1="-24" x2="0" y2="24"/>
+      <line x1="-17" y1="-17" x2="17" y2="17"/><line x1="-17" y1="17" x2="17" y2="-17"/>
+    </g>
+    <circle cx="0" cy="0" r="4" fill="#fbd28b"/>
+  </g>
+</svg>

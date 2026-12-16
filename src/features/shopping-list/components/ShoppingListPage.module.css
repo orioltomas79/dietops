@@ -1,0 +1,82 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 38px;
+}
+
+.title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+
+.intro {
+  max-width: 580px;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.summary {
+  min-width: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  color: var(--text-soft);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.summaryNumber {
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.storeList {
+  display: grid;
+  gap: 18px;
+}
+
+@media (max-width: 620px) {
+  .hero {
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .intro {
+    font-size: 14px;
+  }
+
+  .summary {
+    min-width: 86px;
+    flex-direction: column;
+    gap: 3px;
+    padding: 15px 10px;
+    text-align: center;
+  }
+
+  .summaryNumber {
+    font-size: 31px;
+  }
+}

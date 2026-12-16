@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Patata y boniato hervidos con huevo duro">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1ece2"/>
+      <stop offset="100%" stop-color="#e2d8c8"/>
+    </linearGradient>
+    <linearGradient id="yolk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7c844"/>
+      <stop offset="100%" stop-color="#e9a72a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Main plate -->
+  <ellipse cx="290" cy="236" rx="162" ry="152" fill="#2a1d14" opacity="0.12"/>
+  <circle cx="284" cy="226" r="152" fill="#fffdf8" stroke="#d6ccc1" stroke-width="4"/>
+  <circle cx="284" cy="226" r="124" fill="#faf8f4"/>
+  <!-- Boiled potato chunks -->
+  <g fill="#ecd385" stroke="#bf9b48" stroke-width="2">
+    <rect x="186" y="232" width="40" height="34" rx="12" transform="rotate(-12 206 249)"/>
+    <rect x="222" y="264" width="40" height="34" rx="12" transform="rotate(10 242 281)"/>
+    <rect x="182" y="194" width="36" height="32" rx="11" transform="rotate(18 200 210)"/>
+    <rect x="262" y="286" width="36" height="30" rx="11" transform="rotate(-8 280 301)"/>
+  </g>
+  <!-- Boiled sweet potato chunks -->
+  <g fill="#ee8a3c" stroke="#bf6322" stroke-width="2">
+    <rect x="306" y="236" width="40" height="34" rx="12" transform="rotate(12 326 253)"/>
+    <rect x="340" y="200" width="38" height="32" rx="12" transform="rotate(-16 359 216)"/>
+    <rect x="298" y="276" width="38" height="32" rx="12" transform="rotate(-6 317 292)"/>
+    <rect x="234" y="226" width="38" height="32" rx="12" transform="rotate(20 253 242)"/>
+  </g>
+  <!-- Hard-boiled egg halves (2 eggs) -->
+  <g transform="translate(276 168) rotate(-6)">
+    <g fill="#fffef6" stroke="#ddd5c2" stroke-width="2">
+      <ellipse cx="-66" cy="2" rx="26" ry="20"/><ellipse cx="-14" cy="-4" rx="26" ry="20"/>
+      <ellipse cx="38" cy="0" rx="26" ry="20"/><ellipse cx="90" cy="6" rx="26" ry="20"/>
+    </g>
+    <g fill="url(#yolk)">
+      <circle cx="-66" cy="2" r="11"/><circle cx="-14" cy="-4" r="11"/>
+      <circle cx="38" cy="0" r="11"/><circle cx="90" cy="6" r="11"/>
+    </g>
+  </g>
+  <!-- Olive oil -->
+  <g fill="#c3cf4a" opacity="0.8"><circle cx="230" cy="214" r="4"/><circle cx="330" cy="268" r="3.5"/><circle cx="276" cy="262" r="3.5"/></g>
+</svg>

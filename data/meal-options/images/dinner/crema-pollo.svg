@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Crema de verduras con pollo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e6ede8"/>
+      <stop offset="100%" stop-color="#d2dfd7"/>
+    </linearGradient>
+    <radialGradient id="soup" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#f2b155"/>
+      <stop offset="100%" stop-color="#df8f2f"/>
+    </radialGradient>
+    <linearGradient id="chicken" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3b16d"/>
+      <stop offset="100%" stop-color="#c3843e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Soup bowl -->
+  <ellipse cx="222" cy="236" rx="140" ry="134" fill="#18382d" opacity="0.12"/>
+  <circle cx="216" cy="226" r="134" fill="#fffdf8" stroke="#c8d6cd" stroke-width="4"/>
+  <circle cx="216" cy="226" r="106" fill="url(#soup)"/>
+  <path d="M168 206 C186 176, 246 176, 260 214 C268 240, 238 264, 208 254" fill="none" stroke="#c7d457" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="190" cy="250" r="4" fill="#2f6f54"/><circle cx="244" cy="196" r="3.5" fill="#2f6f54"/>
+  <!-- Side plate with grilled chicken -->
+  <ellipse cx="458" cy="282" rx="104" ry="98" fill="#18382d" opacity="0.1"/>
+  <circle cx="454" cy="274" r="98" fill="#fffdf8" stroke="#c8d6cd" stroke-width="4"/>
+  <g transform="translate(454 274) rotate(-12)">
+    <path d="M-62 6 C-64 -22, -28 -36, 14 -30 C52 -24, 68 -4, 60 20 C52 38, 10 38, -26 30 C-52 26, -60 18, -62 6 Z" fill="url(#chicken)"/>
+    <g stroke="#8e5822" stroke-width="3.6" stroke-linecap="round" opacity="0.62">
+      <line x1="-34" y1="-18" x2="-18" y2="20"/>
+      <line x1="-6" y1="-20" x2="12" y2="22"/>
+      <line x1="22" y1="-18" x2="38" y2="18"/>
+    </g>
+  </g>
+  <!-- Wholegrain toast slices -->
+  <g transform="translate(470 96) rotate(8)">
+    <rect x="-58" y="-34" width="76" height="64" rx="16" fill="#9b6a3c"/>
+    <rect x="-52" y="-28" width="64" height="52" rx="12" fill="#c9a06a"/>
+    <rect x="-6" y="-28" width="76" height="64" rx="16" fill="#9b6a3c"/>
+    <rect x="0" y="-22" width="64" height="52" rx="12" fill="#d2ab75"/>
+    <g fill="#8a5c30"><circle cx="20" cy="-6" r="2.5"/><circle cx="40" cy="8" r="2.5"/><circle cx="26" cy="18" r="2.5"/><circle cx="48" cy="-10" r="2.5"/></g>
+  </g>
+</svg>

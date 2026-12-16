@@ -1,0 +1,40 @@
+{
+  "$schema": "../meal-options.schema.json",
+  "options": [
+    {
+      "id": "crema-pollo",
+      "title": "Crema de verduras con pollo",
+      "description": "Crema de verduras (400 g), pollo (110 g), pan integral (2 tostadas) y AOVE (10 g)."
+    },
+    {
+      "id": "judias-pavo",
+      "title": "Judías verdes con patata, zanahoria y pavo",
+      "description": "Judías verdes (200 g), patata (250 g), zanahoria (100 g), pavo (110 g) y AOVE (15 g)."
+    },
+    {
+      "id": "lomo-guisantes",
+      "title": "Lomo de cerdo a la plancha con guisantes y zanahoria hervidos",
+      "description": "Lomo de cerdo a la plancha (150-160 g), guisantes (150-200 g) y zanahoria (150 g) hervidos juntos, y AOVE (10 g) en crudo por encima."
+    },
+    {
+      "id": "lomo-quinoa",
+      "title": "Lomo de cerdo a la plancha con brócoli y coliflor hervidos y quinoa",
+      "description": "Lomo de cerdo a la plancha (130 g), brócoli (150 g) y coliflor (150 g) hervidos juntos, quinoa de microondas (1 vasito de 125 g, 60 segundos) y AOVE (10 g) en crudo por encima."
+    },
+    {
+      "id": "verduras-romesco",
+      "title": "Verduras al horno con salsa romesco y pollo",
+      "description": "Berenjena (200 g), pimiento rojo (150 g), espárrago (150 g), cebolla (100 g), salsa romesco (40 g), pollo (110 g) y AOVE (10 g)."
+    },
+    {
+      "id": "pollo-quinoa",
+      "title": "Pollo a la plancha con calabacín, champiñones y quinoa",
+      "description": "Pollo a la plancha (150 g), calabacín (200 g) y champiñones (150 g) a la plancha en la misma sartén, quinoa de microondas (1 vasito de 125 g, 60 segundos) y AOVE (10 g)."
+    },
+    {
+      "id": "patata-boniato",
+      "title": "Patata y boniato hervidos con huevo duro",
+      "description": "Patata (200 g), boniato (200 g) y huevo duro (2 unidades), hervidos en la misma olla, y AOVE (10 g) en crudo por encima."
+    }
+  ]
+}

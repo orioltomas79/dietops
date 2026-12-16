@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Lentejas cocidas con merluza fresca">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5ece0"/>
+      <stop offset="100%" stop-color="#e5d4be"/>
+    </linearGradient>
+    <linearGradient id="hake" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ece8de"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Deep bowl for lentils & hake -->
+  <ellipse cx="268" cy="240" rx="150" ry="142" fill="#2c2015" opacity="0.11"/>
+  <circle cx="262" cy="230" r="142" fill="#c9b89f"/>
+  <circle cx="262" cy="230" r="130" fill="#fffdf8"/>
+  <circle cx="262" cy="230" r="115" fill="#8b623f"/>
+  <!-- Cooked lentils texture -->
+  <g>
+    <circle cx="195" cy="196" r="10" fill="#704c2f"/><circle cx="218" cy="182" r="9" fill="#9c724b"/>
+    <circle cx="246" cy="176" r="10" fill="#6b472b"/><circle cx="282" cy="178" r="9" fill="#a27750"/>
+    <circle cx="312" cy="194" r="10" fill="#724e30"/><circle cx="332" cy="218" r="9" fill="#9d734c"/>
+    <circle cx="182" cy="224" r="10" fill="#9b714a"/><circle cx="192" cy="256" r="9" fill="#6e492d"/>
+    <circle cx="216" cy="282" r="10" fill="#a0764e"/><circle cx="248" cy="296" r="9" fill="#6f4a2e"/>
+    <circle cx="286" cy="298" r="10" fill="#9e744d"/><circle cx="318" cy="282" r="9" fill="#6c482c"/>
+    <circle cx="336" cy="252" r="10" fill="#a37951"/><circle cx="212" cy="232" r="9" fill="#6e4a2e"/>
+    <circle cx="238" cy="268" r="9" fill="#734e31"/><circle cx="298" cy="264" r="9" fill="#714c2f"/>
+  </g>
+  <!-- Carrot dices in lentils -->
+  <g fill="#e47c2e">
+    <rect x="200" y="212" width="12" height="12" rx="3" transform="rotate(18 206 218)"/>
+    <rect x="298" y="270" width="12" height="12" rx="3" transform="rotate(-14 304 276)"/>
+    <rect x="228" y="284" width="11" height="11" rx="3" transform="rotate(28 233 289)"/>
+  </g>
+  <!-- Fresh white hake loin resting on top -->
+  <g transform="translate(264 226) rotate(-10)">
+    <rect x="-74" y="-32" width="148" height="64" rx="28" fill="#2b1e12" opacity="0.16" transform="translate(3 6)"/>
+    <rect x="-74" y="-32" width="148" height="64" rx="28" fill="url(#hake)" stroke="#d9d2c3" stroke-width="2.5"/>
+    <!-- Flake lines -->
+    <g stroke="#d5cec0" stroke-width="2.5" stroke-linecap="round">
+      <path d="M-44 -20 C-36 -2, -36 10, -42 22"/>
+      <path d="M-14 -22 C-6 -2, -6 10, -12 24"/>
+      <path d="M16 -22 C24 -2, 24 10, 18 24"/>
+      <path d="M44 -18 C50 -2, 50 10, 44 20"/>
+    </g>
+    <!-- Parsley garnish -->
+    <circle cx="-6" cy="-4" r="7" fill="#3c8252"/>
+    <circle cx="6" cy="4" r="6" fill="#529a68"/>
+  </g>
+  <!-- Vegetable cream soup side bowl top-right -->
+  <g transform="translate(454 156)">
+    <circle cx="4" cy="6" r="58" fill="#2c2015" opacity="0.1"/>
+    <circle cx="0" cy="0" r="56" fill="#fffdf8" stroke="#d8ccb8" stroke-width="3"/>
+    <circle cx="0" cy="0" r="45" fill="#77a354"/>
+    <path d="M-20 -4 C-10 -20, 14 -16, 18 4 C20 18, -4 22, -14 10" fill="none" stroke="#dbe69c" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

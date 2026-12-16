@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Pollo a la plancha con calabacín, champiñones y quinoa">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eceae4"/>
+      <stop offset="100%" stop-color="#dcd6cb"/>
+    </linearGradient>
+    <linearGradient id="chicken" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3b16d"/>
+      <stop offset="100%" stop-color="#c3843e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Main plate -->
+  <ellipse cx="290" cy="236" rx="162" ry="152" fill="#2a1d14" opacity="0.12"/>
+  <circle cx="284" cy="226" r="152" fill="#fffdf8" stroke="#d6ccc1" stroke-width="4"/>
+  <circle cx="284" cy="226" r="124" fill="#faf8f4"/>
+  <!-- Quinoa bed lower-left -->
+  <ellipse cx="222" cy="272" rx="62" ry="40" fill="#e6d5a8"/>
+  <g fill="#c9b06f">
+    <circle cx="194" cy="262" r="3"/><circle cx="208" cy="276" r="3"/><circle cx="224" cy="258" r="3"/>
+    <circle cx="240" cy="272" r="3"/><circle cx="254" cy="284" r="3"/><circle cx="212" cy="292" r="3"/>
+    <circle cx="230" cy="298" r="3"/><circle cx="250" cy="260" r="3"/><circle cx="184" cy="280" r="3"/>
+  </g>
+  <!-- Grilled courgette slices right -->
+  <g>
+    <circle cx="352" cy="236" r="20" fill="#3f7a3a"/><circle cx="352" cy="236" r="15" fill="#e3e8b6"/>
+    <circle cx="378" cy="266" r="19" fill="#3f7a3a"/><circle cx="378" cy="266" r="14" fill="#e3e8b6"/>
+    <circle cx="340" cy="282" r="18" fill="#3f7a3a"/><circle cx="340" cy="282" r="13" fill="#e3e8b6"/>
+    <g stroke="#8a7a3a" stroke-width="2.5" opacity="0.6" stroke-linecap="round">
+      <line x1="342" y1="230" x2="362" y2="242"/><line x1="368" y1="260" x2="388" y2="272"/><line x1="330" y1="276" x2="350" y2="288"/>
+    </g>
+  </g>
+  <!-- Sautéed mushrooms -->
+  <g transform="translate(300 300)">
+    <path d="M-20 0 C-20 -16, 20 -16, 20 0 Z" fill="#a98a6a"/><rect x="-6" y="0" width="12" height="12" rx="4" fill="#e4d6c0"/>
+  </g>
+  <g transform="translate(276 252)">
+    <path d="M-18 0 C-18 -14, 18 -14, 18 0 Z" fill="#9c7c5c"/><rect x="-5" y="0" width="10" height="11" rx="4" fill="#e4d6c0"/>
+  </g>
+  <g transform="translate(386 214)">
+    <path d="M-17 0 C-17 -13, 17 -13, 17 0 Z" fill="#a98a6a"/><rect x="-5" y="0" width="10" height="10" rx="4" fill="#e4d6c0"/>
+  </g>
+  <!-- Grilled chicken breast -->
+  <g transform="translate(266 176) rotate(-8)">
+    <path d="M-80 4 C-82 -24, -40 -38, 10 -34 C56 -30, 80 -10, 72 16 C64 38, 14 40, -30 34 C-62 30, -78 22, -80 4 Z" fill="url(#chicken)"/>
+    <g stroke="#8e5822" stroke-width="4" stroke-linecap="round" opacity="0.6">
+      <line x1="-50" y1="-20" x2="-30" y2="26"/>
+      <line x1="-18" y1="-24" x2="4" y2="28"/>
+      <line x1="14" y1="-24" x2="36" y2="24"/>
+    </g>
+  </g>
+  <!-- Olive oil -->
+  <g fill="#c3cf4a" opacity="0.8"><circle cx="236" cy="262" r="3.5"/><circle cx="364" cy="250" r="3.5"/><circle cx="312" cy="276" r="3"/></g>
+</svg>

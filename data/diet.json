@@ -1,0 +1,53 @@
+{
+  "$schema": "./diet.schema.json",
+  "slots": [
+    { "type": "breakfast", "label": "Desayuno", "time": "08:00" },
+    { "type": "lunch", "label": "Comida", "time": "14:00" },
+    { "type": "afternoon", "label": "Merienda", "time": "17:30" },
+    { "type": "dinner", "label": "Cena", "time": "20:30" }
+  ],
+  "days": {
+    "lunes": {
+      "breakfast": "skyr-avena",
+      "lunch": "salmon-arroz",
+      "afternoon": "kefir-arandanos",
+      "dinner": "crema-pollo"
+    },
+    "martes": {
+      "breakfast": "pan-aguacate",
+      "lunch": "lentejas-merluza",
+      "afternoon": "kefir-pera",
+      "dinner": "judias-pavo"
+    },
+    "miércoles": {
+      "breakfast": "skyr-avena",
+      "lunch": "salmon-arroz",
+      "afternoon": "kefir-arandanos",
+      "dinner": "lomo-guisantes"
+    },
+    "jueves": {
+      "breakfast": "pan-aguacate",
+      "lunch": "lentejas-merluza",
+      "afternoon": "kefir-pera",
+      "dinner": "lomo-quinoa"
+    },
+    "viernes": {
+      "breakfast": "skyr-avena",
+      "lunch": "salmon-garbanzos",
+      "afternoon": "kefir-arandanos",
+      "dinner": "verduras-romesco"
+    },
+    "sábado": {
+      "breakfast": "pan-aguacate",
+      "lunch": "hamburguesa-arroz",
+      "afternoon": "kefir-pera",
+      "dinner": "pollo-quinoa"
+    },
+    "domingo": {
+      "breakfast": "skyr-avena",
+      "lunch": "pollo-garbanzos",
+      "afternoon": "kefir-arandanos",
+      "dinner": "patata-boniato"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Judías verdes con patata, zanahoria y pavo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5ede8"/>
+      <stop offset="100%" stop-color="#d2dfd7"/>
+    </linearGradient>
+    <linearGradient id="turkey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e6c39a"/>
+      <stop offset="100%" stop-color="#c99c68"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Main plate -->
+  <ellipse cx="290" cy="236" rx="162" ry="152" fill="#18382d" opacity="0.12"/>
+  <circle cx="284" cy="226" r="152" fill="#fffdf8" stroke="#c8d6cd" stroke-width="4"/>
+  <circle cx="284" cy="226" r="124" fill="#f9faf7"/>
+  <!-- Green beans -->
+  <g stroke="#3d8349" stroke-width="10" stroke-linecap="round">
+    <line x1="300" y1="196" x2="372" y2="222"/>
+    <line x1="296" y1="214" x2="370" y2="240"/>
+    <line x1="292" y1="232" x2="366" y2="258"/>
+    <line x1="290" y1="250" x2="358" y2="274"/>
+    <line x1="306" y1="180" x2="364" y2="202"/>
+  </g>
+  <!-- Boiled potato chunks -->
+  <g fill="#e7c66d" stroke="#b9903b" stroke-width="2">
+    <ellipse cx="208" cy="252" rx="24" ry="17" transform="rotate(-16 208 252)"/>
+    <ellipse cx="236" cy="284" rx="24" ry="16" transform="rotate(14 236 284)"/>
+    <ellipse cx="196" cy="216" rx="21" ry="15" transform="rotate(24 196 216)"/>
+    <ellipse cx="268" cy="300" rx="20" ry="14" transform="rotate(-10 268 300)"/>
+  </g>
+  <!-- Carrot slices -->
+  <g>
+    <circle cx="246" cy="244" r="13" fill="#e8772a"/><circle cx="246" cy="244" r="6" fill="#f4a25a"/>
+    <circle cx="272" cy="262" r="13" fill="#e8772a"/><circle cx="272" cy="262" r="6" fill="#f4a25a"/>
+    <circle cx="304" cy="286" r="12" fill="#e8772a"/><circle cx="304" cy="286" r="5.5" fill="#f4a25a"/>
+    <circle cx="226" cy="226" r="12" fill="#e8772a"/><circle cx="226" cy="226" r="5.5" fill="#f4a25a"/>
+  </g>
+  <!-- Turkey strips -->
+  <g fill="url(#turkey)" stroke="#a37645" stroke-width="2">
+    <rect x="200" y="150" width="54" height="32" rx="12" transform="rotate(-14 227 166)"/>
+    <rect x="252" y="144" width="56" height="32" rx="12" transform="rotate(8 280 160)"/>
+    <rect x="226" y="182" width="56" height="30" rx="12" transform="rotate(-6 254 197)"/>
+  </g>
+</svg>

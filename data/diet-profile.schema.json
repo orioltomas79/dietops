@@ -1,0 +1,162 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mi Dieta - diet profile",
+  "description": "Personal nutrition profile used by AI agents as context when generating or modifying the diet.",
+  "type": "object",
+  "required": ["basics", "goals", "activity", "training", "schedule", "routine", "drinks"],
+  "additionalProperties": false,
+  "definitions": {
+    "nonBlankString": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "time24h": {
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+    },
+    "weekday": {
+      "type": "string",
+      "enum": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+    },
+    "nonBlankStringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/nonBlankString" }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "basics": {
+      "type": "object",
+      "required": ["age", "sex", "heightCm", "weightKg"],
+      "additionalProperties": false,
+      "properties": {
+        "age": { "type": "number", "exclusiveMinimum": 0 },
+        "sex": { "type": "string", "enum": ["male", "female", "other"] },
+        "heightCm": { "type": "number", "exclusiveMinimum": 0 },
+        "weightKg": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "goals": {
+      "type": "object",
+      "required": ["primary"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/nonBlankString" }
+        },
+        "notes": { "$ref": "#/definitions/nonBlankString" }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "required": ["workday", "restDay"],
+      "additionalProperties": false,
+      "properties": {
+        "workday": { "$ref": "#/definitions/nonBlankString" },
+        "restDay": { "$ref": "#/definitions/nonBlankString" }
+      }
+    },
+    "training": {
+      "type": "object",
+      "required": ["fasted", "startTime", "sessions"],
+      "additionalProperties": false,
+      "properties": {
+        "fasted": { "type": "boolean" },
+        "startTime": { "$ref": "#/definitions/time24h" },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["days", "type", "durationMinutes"],
+            "additionalProperties": false,
+            "properties": {
+              "days": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "$ref": "#/definitions/weekday" }
+              },
+              "type": { "$ref": "#/definitions/nonBlankString" },
+              "durationMinutes": { "type": "number", "exclusiveMinimum": 0 },
+              "details": { "$ref": "#/definitions/nonBlankString" }
+            }
+          }
+        },
+        "recovery": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["days", "type", "durationMinutes"],
+            "additionalProperties": false,
+            "properties": {
+              "days": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "$ref": "#/definitions/weekday" }
+              },
+              "type": { "$ref": "#/definitions/nonBlankString" },
+              "startTime": { "$ref": "#/definitions/time24h" },
+              "durationMinutes": { "type": "number", "exclusiveMinimum": 0 },
+              "details": { "$ref": "#/definitions/nonBlankString" }
+            }
+          }
+        }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "required": ["wakeUp", "bedtime", "meals"],
+      "additionalProperties": false,
+      "properties": {
+        "wakeUp": { "$ref": "#/definitions/time24h" },
+        "bedtime": { "$ref": "#/definitions/time24h" },
+        "meals": {
+          "type": "object",
+          "required": ["breakfast", "lunch", "afternoon", "dinner"],
+          "additionalProperties": false,
+          "properties": {
+            "breakfast": { "$ref": "#/definitions/time24h" },
+            "lunch": { "$ref": "#/definitions/time24h" },
+            "afternoon": { "$ref": "#/definitions/time24h" },
+            "dinner": { "$ref": "#/definitions/time24h" }
+          }
+        }
+      }
+    },
+    "routine": {
+      "type": "object",
+      "required": ["eatingLocation", "batchCooking", "hungerNotes"],
+      "additionalProperties": false,
+      "properties": {
+        "eatingLocation": { "$ref": "#/definitions/nonBlankString" },
+        "batchCooking": { "type": "boolean" },
+        "hungerNotes": { "$ref": "#/definitions/nonBlankString" }
+      }
+    },
+    "drinks": {
+      "type": "object",
+      "required": ["habits"],
+      "additionalProperties": false,
+      "properties": {
+        "habits": { "$ref": "#/definitions/nonBlankStringList" },
+        "notes": { "$ref": "#/definitions/nonBlankString" }
+      }
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allergies": { "$ref": "#/definitions/nonBlankStringList" },
+        "intolerances": { "$ref": "#/definitions/nonBlankStringList" },
+        "digestion": { "$ref": "#/definitions/nonBlankStringList" },
+        "markers": { "$ref": "#/definitions/nonBlankStringList" },
+        "supplements": { "$ref": "#/definitions/nonBlankStringList" }
+      }
+    }
+  }
+}

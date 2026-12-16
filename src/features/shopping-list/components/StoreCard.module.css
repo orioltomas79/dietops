@@ -1,0 +1,153 @@
+.card {
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px 25px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(225, 238, 229, 0.24);
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.header:hover {
+  background: rgba(225, 238, 229, 0.48);
+}
+
+.header:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.header[aria-expanded='false'] {
+  border-bottom-color: transparent;
+}
+
+.icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: var(--forest);
+}
+
+.supermercado {
+  background: var(--green-light);
+}
+
+.fruteria {
+  background: #e6eed7;
+}
+
+.carniceria {
+  background: #f4ded7;
+}
+
+.pescaderia {
+  background: #dbe9eb;
+}
+
+.panaderia {
+  background: #efe2cb;
+}
+
+.titleBlock {
+  min-width: 0;
+}
+
+.name {
+  display: block;
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.description {
+  display: block;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.count {
+  margin-left: auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--green);
+  background: var(--green-light);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.count strong {
+  font-weight: 800;
+}
+
+.countCompact {
+  display: none;
+}
+
+.chevron {
+  flex: 0 0 auto;
+  margin-left: 3px;
+}
+
+.productList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 800px) {
+  .productList {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .card {
+    border-radius: 19px;
+  }
+
+  .header {
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .icon {
+    width: 41px;
+    height: 41px;
+    border-radius: 13px;
+  }
+
+  .count {
+    max-width: 58px;
+    padding: 5px 7px;
+    font-size: 10px;
+    line-height: 1.25;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .countWide {
+    display: none;
+  }
+
+  .countCompact {
+    display: inline;
+  }
+}

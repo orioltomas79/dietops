@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mi Dieta - permitted ingredients",
+  "description": "Ingredients permitted when generating a diet.",
+  "type": "object",
+  "required": ["ingredients"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "ingredients": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "storeId"],
+        "additionalProperties": false,
+        "description": "An ingredient with a shop, optional reference portion weight, optional label sub-ingredients, and optional composition per 100 g.",
+        "examples": [
+          {
+            "name": "yogur",
+            "storeId": "supermercado",
+            "portion": { "label": "1 unidad", "grams": 125 },
+            "subIngredients": [
+              { "name": "leche pasteurizada", "percentage": 98 },
+              { "name": "fermentos lácticos" }
+            ],
+            "composition": [
+              { "name": "energía", "amount": 61, "unit": "kcal" },
+              { "name": "proteínas", "amount": { "min": 3.5, "max": 4.5 }, "unit": "g" },
+              { "name": "calcio", "amount": 120, "unit": "mg" }
+            ]
+          }
+        ],
+        "properties": {
+          "name": { "$ref": "#/definitions/name" },
+          "storeId": {
+            "type": "string",
+            "enum": ["supermercado", "fruteria", "carniceria", "pescaderia", "panaderia"]
+          },
+          "portion": { "$ref": "#/definitions/portion" },
+          "subIngredients": {
+            "type": "array",
+            "description": "Optional product label sub-ingredients, with optional percentage (0-100).",
+            "items": { "$ref": "#/definitions/subIngredient" }
+          },
+          "composition": {
+            "type": "array",
+            "description": "Optional components per 100 g; missing components are unknown.",
+            "items": { "$ref": "#/definitions/component" }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "name": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "portion": {
+      "type": "object",
+      "required": ["label", "grams"],
+      "additionalProperties": false,
+      "description": "Optional reference portion weight in grams (for example, 1 tostada = 13 g) to scale per-100-g composition.",
+      "properties": {
+        "label": { "$ref": "#/definitions/name" },
+        "grams": {
+          "description": "Positive weight in grams or range; min must not exceed max.",
+          "oneOf": [
+            { "type": "number", "exclusiveMinimum": 0 },
+            {
+              "type": "object",
+              "required": ["min", "max"],
+              "additionalProperties": false,
+              "properties": {
+                "min": { "type": "number", "exclusiveMinimum": 0 },
+                "max": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "subIngredient": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/definitions/name" },
+        "percentage": {
+          "description": "Optional percentage (0-100) or range; min must not exceed max.",
+          "oneOf": [
+            { "type": "number", "minimum": 0, "maximum": 100 },
+            {
+              "type": "object",
+              "required": ["min", "max"],
+              "additionalProperties": false,
+              "properties": {
+                "min": { "type": "number", "minimum": 0, "maximum": 100 },
+                "max": { "type": "number", "minimum": 0, "maximum": 100 }
+              }
+            }
+          ]
+        },
+        "subIngredients": {
+          "type": "array",
+          "description": "Optional nested sub-ingredients inside a compound label ingredient.",
+          "items": { "$ref": "#/definitions/subIngredient" }
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": ["name", "amount", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/definitions/name" },
+        "unit": {
+          "type": "string",
+          "enum": ["g", "mg", "µg", "kcal", "kJ"],
+          "description": "Unit of the component amount per 100 g of ingredient."
+        },
+        "amount": {
+          "description": "A non-negative amount or range; min must not exceed max.",
+          "oneOf": [
+            { "type": "number", "minimum": 0 },
+            {
+              "type": "object",
+              "required": ["min", "max"],
+              "additionalProperties": false,
+              "properties": {
+                "min": { "type": "number", "minimum": 0 },
+                "max": { "type": "number", "minimum": 0 }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
