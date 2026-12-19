@@ -1,0 +1,31 @@
+# Repository Guidelines
+
+## Project Structure
+
+Dietops is a React and TypeScript app built with Vite. Start at `src/main.tsx` and `src/App.tsx`. Keep meal planning and shopping list code in their respective folders under `src/features/`. Put shared UI in `src/components/`, reusable hooks in `src/hooks/`, and utilities in `src/lib/`. Static assets such as the favicon live in `public/`.
+
+## Development Commands
+
+Use Node.js 22 to match the GitHub Pages workflow. Run these commands from the repository root.
+
+- `npm ci` installs dependencies from the lockfile.
+- `npm run dev` starts the Vite development server.
+- `npm run lint` checks TypeScript and React code with Oxlint.
+- `npm test` runs Vitest once. Use `npm run test:watch` during development.
+- `npm run build` type-checks the project and builds `dist/`. Use `npm run preview` to serve that build locally.
+
+## Coding Style and Naming
+
+Use two-space indentation, single quotes, semicolons, and `import type` for type-only imports in application code. Use PascalCase for components and pair files such as `MealCard.tsx` and `MealCard.module.css`. Use camelCase for helpers and prefix hooks with `use`, as in `useShoppingList`. Keep user-facing text in Spanish.
+
+## Data and Assets
+
+Add meals to `data/meal-options/meals/<slot>.json` with an ID unique within that slot. Provide a matching `data/meal-options/images/<slot>/<id>.svg`. Reference the ID in `data/diet.json` when scheduling the meal. Shopping list data and its schema live in `src/features/shopping-list/data/`. Keep product IDs unique across stores.
+
+## Testing
+
+Place `*.test.ts` and `*.test.tsx` beside the code they cover. Shared setup lives in `src/test/`. Use React Testing Library with jsdom for interactions and Ajv for JSON schema checks. Run `npm test -- diet.test.ts` to check meal schemas, references, and images. No coverage threshold is configured.
+
+## Commits and Pull Requests
+
+Follow the short, imperative subjects in Git history, such as `Add React hello world app`. In pull requests, describe the change, link relevant issues, and include screenshots for visible changes. Report lint, test, and build results. Pushes to `main` trigger deployment to GitHub Pages.
