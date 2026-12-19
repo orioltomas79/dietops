@@ -5,81 +5,27 @@
     {
       "id": "supermercado",
       "name": "Sorli",
-      "description": "Lácteos, frutos secos, aves, pan, aceite, arroz y quinoa",
-      "products": [
-        { "id": "skyr", "name": "Skyr", "quantity": "1100 g (11 uds. de 100 g)" },
-        { "id": "kefir", "name": "Kéfir", "quantity": "1750 g (14 uds. de 125 g; comprar 4 packs de 4)" },
-        { "id": "nueces", "name": "Nueces", "quantity": "140 g" },
-        { "id": "almendras", "name": "Almendras", "quantity": "105 g" },
-        { "id": "aove", "name": "AOVE", "quantity": "115 g" },
-        { "id": "pan-integral", "name": "Pan integral", "quantity": "8 tostadas" },
-        { "id": "pollo", "name": "Pollo", "quantity": "510-520 g" },
-        { "id": "pavo", "name": "Pavo", "quantity": "110 g" },
-        { "id": "arroz-integral", "name": "Arroz integral", "quantity": "3 vasitos de microondas de 125 g" },
-        { "id": "quinoa", "name": "Quinoa", "quantity": "2 vasitos de microondas de 125 g" }
-      ]
+      "description": "Lácteos, frutos secos, aves, pan, aceite, arroz y quinoa"
     },
     {
       "id": "fruteria",
       "name": "Origo",
-      "description": "Fruta, verdura, huevos, cereales y legumbres",
-      "products": [
-        { "id": "huevo", "name": "Huevo", "quantity": "16 uds." },
-        { "id": "avena", "name": "Avena", "quantity": "160-200 g" },
-        { "id": "chia", "name": "Chía", "quantity": "70 g" },
-        { "id": "lentejas-cocidas", "name": "Lentejas cocidas", "quantity": "400 g" },
-        { "id": "garbanzos", "name": "Garbanzos", "quantity": "300-350 g" },
-        { "id": "crema-de-verduras", "name": "Crema de verduras", "quantity": "900 g (aprox. 2 potes de 500 ml)" },
-        { "id": "crema-de-calabaza", "name": "Crema de calabaza", "quantity": "500 g (aprox. 1 pote de 500 ml)" },
-        { "id": "salsa-romesco", "name": "Salsa romesco", "quantity": "40 g" },
-        { "id": "platano", "name": "Plátano", "quantity": "4 uds." },
-        { "id": "kiwi", "name": "Kiwi", "quantity": "4 uds." },
-        { "id": "pera", "name": "Pera", "quantity": "3 uds." },
-        { "id": "naranja", "name": "Naranja", "quantity": "10 uds." },
-        { "id": "aguacate", "name": "Aguacate", "quantity": "1½ uds. (comprar 2)" },
-        { "id": "arandanos", "name": "Arándanos", "quantity": "400-600 g" },
-        { "id": "tomate", "name": "Tomate", "quantity": "2 uds." },
-        { "id": "pepino", "name": "Pepino", "quantity": "2 uds." },
-        { "id": "brocoli", "name": "Brócoli", "quantity": "150 g" },
-        { "id": "coliflor", "name": "Coliflor", "quantity": "150 g" },
-        { "id": "berenjena", "name": "Berenjena", "quantity": "350 g" },
-        { "id": "calabacin", "name": "Calabacín", "quantity": "200 g" },
-        { "id": "champinones", "name": "Champiñones", "quantity": "150 g" },
-        { "id": "judias-verdes", "name": "Judías verdes", "quantity": "200 g" },
-        { "id": "pimiento-rojo", "name": "Pimiento rojo", "quantity": "150 g" },
-        { "id": "esparrago", "name": "Espárrago", "quantity": "150 g" },
-        { "id": "zanahoria", "name": "Zanahoria", "quantity": "510 g" },
-        { "id": "cebolla", "name": "Cebolla", "quantity": "150 g" },
-        { "id": "ajo", "name": "Ajo", "quantity": "1 diente" },
-        { "id": "patata", "name": "Patata", "quantity": "450 g" },
-        { "id": "boniato", "name": "Boniato", "quantity": "200 g" }
-      ]
+      "description": "Fruta, verdura, huevos, cereales y legumbres"
     },
     {
       "id": "carniceria",
       "name": "Clos Codina",
-      "description": "Carne de cerdo y ternera",
-      "products": [
-        { "id": "lomo-de-cerdo", "name": "Lomo de cerdo", "quantity": "280-290 g" },
-        { "id": "hamburguesa-de-ternera", "name": "Hamburguesa de ternera", "quantity": "150 g" }
-      ]
+      "description": "Carne de cerdo y ternera"
     },
     {
       "id": "pescaderia",
       "name": "Consum",
-      "description": "Pescado y marisco fresco",
-      "products": [
-        { "id": "salmon", "name": "Salmón", "quantity": "450 g (3 porciones de 150 g)" },
-        { "id": "merluza-fresca", "name": "Merluza fresca", "quantity": "360 g (2 porciones de 180 g)" }
-      ]
+      "description": "Pescado y marisco fresco"
     },
     {
       "id": "panaderia",
       "name": "La Sirena",
-      "description": "Guisantes",
-      "products": [
-        { "id": "guisantes", "name": "Guisantes", "quantity": "150-200 g" }
-      ]
+      "description": "Guisantes"
     }
   ]
 }

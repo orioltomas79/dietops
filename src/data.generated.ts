@@ -2,6 +2,16 @@
 
 export type MealType = 'breakfast' | 'lunch' | 'afternoon' | 'dinner';
 export type NonBlankStringList = string[];
+export type MealAmount =
+  | number
+  | {
+      min: number;
+      max: number;
+    };
+/**
+ * All recipes use the same unit for this ingredient.
+ */
+export type IngredientUnit = 'g' | 'unidad' | 'tostada' | 'vasito' | 'diente';
 export type StoreId = 'supermercado' | 'fruteria' | 'carniceria' | 'pescaderia' | 'panaderia';
 
 export interface DataSchemas {
@@ -144,6 +154,12 @@ export interface MealOption {
   id: string;
   title: string;
   description: string;
+  /**
+   * Amounts per meal, keyed by ingredient ID. Use {id} in the description for each amount.
+   */
+  ingredients: {
+    [k: string]: MealAmount;
+  };
 }
 /**
  * Ingredients permitted when generating a diet.
@@ -159,6 +175,9 @@ export interface IngredientData {
  * An ingredient with a shop, optional reference portion weight, optional label sub-ingredients, and optional composition per 100 g.
  */
 export interface Ingredient {
+  id: string;
+  unit: IngredientUnit;
+  packaging?: Packaging;
   name: string;
   storeId: StoreId;
   portion?: Portion;
@@ -170,6 +189,15 @@ export interface Ingredient {
    * Optional components per 100 g; missing components are unknown.
    */
   composition?: Component[];
+}
+/**
+ * Shopping guidance for gram totals. For pots, grams represent the approximate yield in ml-sized containers.
+ */
+export interface Packaging {
+  kind: 'unidad' | 'porción' | 'pote';
+  grams: number;
+  ml?: number;
+  perPack?: number;
 }
 /**
  * Optional reference portion weight in grams (for example, 1 tostada = 13 g) to scale per-100-g composition.
@@ -225,16 +253,10 @@ export interface ShoppingListData {
    * @minItems 5
    * @maxItems 5
    */
-  stores: Store[];
+  stores: StoreInfo[];
 }
-export interface Store {
+export interface StoreInfo {
   id: StoreId;
   name: string;
   description: string;
-  products: Product[];
-}
-export interface Product {
-  id: string;
-  name: string;
-  quantity: string;
 }

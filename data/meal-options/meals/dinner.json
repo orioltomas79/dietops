@@ -4,37 +4,85 @@
     {
       "id": "crema-pollo",
       "title": "Crema de verduras con pollo",
-      "description": "Crema de verduras (400 g), pollo (110 g), pan integral (2 tostadas) y AOVE (10 g)."
+      "description": "Crema de verduras ({crema-de-verduras}), pollo ({pollo}), pan integral ({pan-integral}) y AOVE ({aove}).",
+      "ingredients": {
+        "crema-de-verduras": 400,
+        "pollo": 110,
+        "pan-integral": 2,
+        "aove": 10
+      }
     },
     {
       "id": "judias-pavo",
       "title": "Judías verdes con patata, zanahoria y pavo",
-      "description": "Judías verdes (200 g), patata (250 g), zanahoria (100 g), pavo (110 g) y AOVE (15 g)."
+      "description": "Judías verdes ({judias-verdes}), patata ({patata}), zanahoria ({zanahoria}), pavo ({pavo}) y AOVE ({aove}).",
+      "ingredients": {
+        "judias-verdes": 200,
+        "patata": 250,
+        "zanahoria": 100,
+        "pavo": 110,
+        "aove": 15
+      }
     },
     {
       "id": "lomo-guisantes",
       "title": "Lomo de cerdo a la plancha con guisantes y zanahoria hervidos",
-      "description": "Lomo de cerdo a la plancha (150-160 g), guisantes (150-200 g) y zanahoria (150 g) hervidos juntos, y AOVE (10 g) en crudo por encima."
+      "description": "Lomo de cerdo a la plancha ({lomo-de-cerdo}), guisantes ({guisantes}) y zanahoria ({zanahoria}) hervidos juntos, y AOVE ({aove}) en crudo por encima.",
+      "ingredients": {
+        "lomo-de-cerdo": { "min": 150, "max": 160 },
+        "guisantes": { "min": 150, "max": 200 },
+        "zanahoria": 150,
+        "aove": 10
+      }
     },
     {
       "id": "lomo-quinoa",
       "title": "Lomo de cerdo a la plancha con brócoli y coliflor hervidos y quinoa",
-      "description": "Lomo de cerdo a la plancha (130 g), brócoli (150 g) y coliflor (150 g) hervidos juntos, quinoa de microondas (1 vasito de 125 g, 60 segundos) y AOVE (10 g) en crudo por encima."
+      "description": "Lomo de cerdo a la plancha ({lomo-de-cerdo}), brócoli ({brocoli}) y coliflor ({coliflor}) hervidos juntos, quinoa de microondas ({quinoa}, 60 segundos) y AOVE ({aove}) en crudo por encima.",
+      "ingredients": {
+        "lomo-de-cerdo": 130,
+        "brocoli": 150,
+        "coliflor": 150,
+        "quinoa": 1,
+        "aove": 10
+      }
     },
     {
       "id": "verduras-romesco",
       "title": "Verduras al horno con salsa romesco y pollo",
-      "description": "Berenjena (200 g), pimiento rojo (150 g), espárrago (150 g), cebolla (100 g), salsa romesco (40 g), pollo (110 g) y AOVE (10 g)."
+      "description": "Berenjena ({berenjena}), pimiento rojo ({pimiento-rojo}), espárrago ({esparrago}), cebolla ({cebolla}), salsa romesco ({salsa-romesco}), pollo ({pollo}) y AOVE ({aove}).",
+      "ingredients": {
+        "berenjena": 200,
+        "pimiento-rojo": 150,
+        "esparrago": 150,
+        "cebolla": 100,
+        "salsa-romesco": 40,
+        "pollo": 110,
+        "aove": 10
+      }
     },
     {
       "id": "pollo-quinoa",
       "title": "Pollo a la plancha con calabacín, champiñones y quinoa",
-      "description": "Pollo a la plancha (150 g), calabacín (200 g) y champiñones (150 g) a la plancha en la misma sartén, quinoa de microondas (1 vasito de 125 g, 60 segundos) y AOVE (10 g)."
+      "description": "Pollo a la plancha ({pollo}), calabacín ({calabacin}) y champiñones ({champinones}) a la plancha en la misma sartén, quinoa de microondas ({quinoa}, 60 segundos) y AOVE ({aove}).",
+      "ingredients": {
+        "pollo": 150,
+        "calabacin": 200,
+        "champinones": 150,
+        "quinoa": 1,
+        "aove": 10
+      }
     },
     {
       "id": "patata-boniato",
       "title": "Patata y boniato hervidos con huevo duro",
-      "description": "Patata (200 g), boniato (200 g) y huevo duro (2 unidades), hervidos en la misma olla, y AOVE (10 g) en crudo por encima."
+      "description": "Patata ({patata}), boniato ({boniato}) y huevo duro ({huevo}), hervidos en la misma olla, y AOVE ({aove}) en crudo por encima.",
+      "ingredients": {
+        "patata": 200,
+        "boniato": 200,
+        "huevo": 2,
+        "aove": 10
+      }
     }
   ]
 }

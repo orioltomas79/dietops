@@ -15,6 +15,7 @@
     "moduleDetection": "force",
     "noEmit": true,
     "strict": true,
+    "exactOptionalPropertyTypes": true,
     "jsx": "react-jsx",
 
     /* Linting */

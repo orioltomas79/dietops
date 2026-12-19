@@ -23,7 +23,9 @@ Use two-space indentation, single quotes, semicolons, and `import type` for type
 
 Add meals to `data/meal-options/meals/<slot>.json` with an ID unique within that slot. Provide a matching `data/meal-options/images/<slot>/<id>.svg`. Reference the ID in `data/diet.json` when scheduling the meal.
 
-Shopping list data and its schema live in `data/shopping-list/`. Keep product IDs unique across stores. Ingredients and shopping lists share the store IDs in `data/store-id.schema.json`.
+Define stable IDs, units, stores and optional packaging in `data/meal-options/ingredients.json`. In each meal, pair `"ingredients": { "avena": { "min": 40, "max": 50 }, "skyr": 200 }` with a description like `Avena ({avena}) y skyr ({skyr}).` Use each placeholder once.
+
+The weekly plan determines shopping totals. `data/shopping-list/shopping-list.json` holds store details and the saved selection revision. Keep the revision unchanged for routine menu edits.
 
 ## Testing
 

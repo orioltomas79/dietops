@@ -1,11 +1,10 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
-function readStorage<T>(key: string, fallback: T, isValid: (value: unknown) => value is T): T {
+function readStorage<T>(key: string, fallback: T, decode: (value: unknown) => T | undefined): T {
   try {
     const raw = window.localStorage.getItem(key);
     if (raw === null) return fallback;
-    const parsed: unknown = JSON.parse(raw);
-    return isValid(parsed) ? parsed : fallback;
+    return decode(JSON.parse(raw)) ?? fallback;
   } catch {
     return fallback;
   }
@@ -18,9 +17,9 @@ function readStorage<T>(key: string, fallback: T, isValid: (value: unknown) => v
 export function useLocalStorageState<T>(
   key: string,
   initialValue: T,
-  isValid: (value: unknown) => value is T,
+  decode: (value: unknown) => T | undefined,
 ): [T, Dispatch<SetStateAction<T>>] {
-  const [value, setValue] = useState<T>(() => readStorage(key, initialValue, isValid));
+  const [value, setValue] = useState<T>(() => readStorage(key, initialValue, decode));
 
   useEffect(() => {
     try {

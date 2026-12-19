@@ -12,17 +12,39 @@
       "items": {
         "title": "MealOption",
         "type": "object",
-        "required": ["id", "title", "description"],
+        "required": ["id", "title", "description", "ingredients"],
         "additionalProperties": false,
         "properties": {
           "id": { "$ref": "#/definitions/text" },
           "title": { "$ref": "#/definitions/text" },
-          "description": { "$ref": "#/definitions/text" }
+          "description": { "$ref": "#/definitions/text" },
+          "ingredients": {
+            "description": "Amounts per meal, keyed by ingredient ID. Use {id} in the description for each amount.",
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+            "additionalProperties": { "$ref": "#/definitions/amount" }
+          }
         }
       }
     }
   },
   "definitions": {
-    "text": { "type": "string", "pattern": "\\S" }
+    "text": { "type": "string", "pattern": "\\S" },
+    "amount": {
+      "title": "MealAmount",
+      "oneOf": [
+        { "type": "number", "exclusiveMinimum": 0 },
+        {
+          "type": "object",
+          "required": ["min", "max"],
+          "additionalProperties": false,
+          "properties": {
+            "min": { "type": "number", "exclusiveMinimum": 0 },
+            "max": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      ]
+    }
   }
 }

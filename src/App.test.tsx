@@ -171,6 +171,19 @@ describe('shopping list', () => {
     expect(productButton(first, true)).toBeInTheDocument();
   });
 
+  it('keeps checked products that are still needed after the menu changes', () => {
+    window.localStorage.setItem(SHOPPING_LIST_STORAGE_KEY, JSON.stringify({
+      revision: SHOPPING_LIST_REVISION,
+      productIds: ['removed-from-menu', first.id],
+    }));
+    window.location.hash = '#/compra';
+    render(<App />);
+
+    expect(productButton(first, true)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Lista de compra.*1 por comprar/ })).toBeInTheDocument();
+    expect(JSON.parse(window.localStorage.getItem(SHOPPING_LIST_STORAGE_KEY)!).productIds).toEqual([first.id]);
+  });
+
   it.each([
     JSON.stringify({ revision: 'previous-revision', productIds: [first.id] }),
     JSON.stringify([first.id]),

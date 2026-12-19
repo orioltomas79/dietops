@@ -5,6 +5,7 @@ import optionsSchema from '../../../data/meal-options/meal-options.schema.json';
 import type { Day, Diet, MealCatalog, MealOption } from '../../data.generated';
 import { dataSchema } from '../../test/dataSchema';
 import { catalogs, isMealType } from './catalogs';
+import { describeMeal } from './ingredients';
 import { MEAL_OPTION_IMAGES } from './mealPlan';
 import type { MealType } from './types';
 
@@ -76,7 +77,19 @@ describe('diet.json', () => {
   });
 
   describe('slot option schema', () => {
-    const dish = { id: 'pan', title: 'Pan', description: 'Pan integral.' };
+    const dish = { id: 'pan', title: 'Pan', description: 'Pan integral ({pan-integral}).', ingredients: { 'pan-integral': 2 } };
+
+    it('resolves ingredients and quantities for every option, including unscheduled meals', () => {
+      for (const { options } of Object.values(catalogs)) {
+        for (const option of options) expect(describeMeal(option)).not.toMatch(/[{}]/);
+      }
+    });
+
+    it.each([{}, { pan: 0 }, { pan: -1 }, { pan: '1' }, { pan: { min: 2 } }, { '': 1 }])(
+      'rejects invalid ingredient amounts or IDs %#', (ingredients) => {
+        expect(validateOptions({ options: [{ ...dish, ingredients }] })).toBe(false);
+      },
+    );
 
     it.each(Object.entries(catalogs))('validates %s.json', (_slot, catalog) => {
       expect(validateOptions(catalog), dataSchema.errorsText(validateOptions.errors)).toBe(true);

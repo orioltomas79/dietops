@@ -1,40 +1,178 @@
 {
   "$schema": "./ingredients.schema.json",
   "ingredients": [
-    { "name": "aguacate", "storeId": "fruteria" },
-    { "name": "ajo", "storeId": "fruteria" },
-    { "name": "arándanos", "storeId": "fruteria" },
-    { "name": "avena", "storeId": "fruteria" },
-    { "name": "berenjena", "storeId": "fruteria" },
-    { "name": "boniato", "storeId": "fruteria" },
-    { "name": "brócoli", "storeId": "fruteria" },
-    { "name": "calabacín", "storeId": "fruteria" },
-    { "name": "cebolla", "storeId": "fruteria" },
-    { "name": "champiñones", "storeId": "fruteria" },
-    { "name": "chía", "storeId": "fruteria" },
-    { "name": "coliflor", "storeId": "fruteria" },
     {
-      "name": "crema de calabaza",
-      "storeId": "fruteria",
-      "subIngredients": [
-        { "name": "calabaza", "percentage": 52 },
-        { "name": "agua" },
-        { "name": "patata" },
-        { "name": "cebolla" },
-        { "name": "aceite de oliva" },
-        { "name": "sal" }
-      ],
+      "id": "skyr",
+      "unit": "g",
+      "packaging": {"grams": 100, "kind": "unidad"},
+      "name": "skyr",
+      "storeId": "supermercado",
       "composition": [
-        { "name": "energía", "amount": 40, "unit": "kcal" },
-        { "name": "grasas", "amount": 2.3, "unit": "g" },
-        { "name": "grasas saturadas", "amount": 0.35, "unit": "g" },
-        { "name": "hidratos de carbono", "amount": 3.6, "unit": "g" },
-        { "name": "azúcares", "amount": 2.1, "unit": "g" },
-        { "name": "proteínas", "amount": 0.73, "unit": "g" },
-        { "name": "sodio", "amount": 196, "unit": "mg" }
+        { "name": "energía", "amount": 51, "unit": "kcal" },
+        { "name": "valor energético", "amount": 211, "unit": "kJ" },
+        { "name": "grasas", "amount": 0.1, "unit": "g" },
+        { "name": "grasas saturadas", "amount": 0.1, "unit": "g" },
+        { "name": "hidratos de carbono", "amount": 3.4, "unit": "g" },
+        { "name": "azúcares", "amount": 3.4, "unit": "g" },
+        { "name": "fibra alimentaria", "amount": 0, "unit": "g" },
+        { "name": "proteínas", "amount": 9, "unit": "g" },
+        { "name": "sal", "amount": 0.09, "unit": "g" }
       ]
     },
     {
+      "id": "kefir",
+      "unit": "g",
+      "packaging": {"grams": 125, "kind": "unidad", "perPack": 4},
+      "name": "kéfir",
+      "storeId": "supermercado",
+      "composition": [
+        { "name": "energía", "amount": 65, "unit": "kcal" },
+        { "name": "valor energético", "amount": 271, "unit": "kJ" },
+        { "name": "grasas", "amount": 3.6, "unit": "g" },
+        { "name": "grasas saturadas", "amount": 2.4, "unit": "g" },
+        { "name": "hidratos de carbono", "amount": 3.5, "unit": "g" },
+        { "name": "azúcares", "amount": 3.5, "unit": "g" },
+        { "name": "proteínas", "amount": 4.6, "unit": "g" },
+        { "name": "sal", "amount": 0.11, "unit": "g" },
+        { "name": "vitamina B6", "amount": 0.21, "unit": "mg" },
+        { "name": "vitamina B12", "amount": 0.38, "unit": "µg" },
+        { "name": "calcio", "amount": 120, "unit": "mg" }
+      ]
+    },
+    { "id": "nueces", "unit": "g", "name": "nueces", "storeId": "supermercado" },
+    { "id": "almendras", "unit": "g", "name": "almendras", "storeId": "supermercado" },
+    { "id": "aove", "unit": "g", "name": "AOVE", "storeId": "supermercado" },
+    {
+      "id": "pan-integral",
+      "unit": "tostada",
+      "name": "pan integral",
+      "storeId": "supermercado",
+      "portion": { "label": "1 tostada", "grams": 13 },
+      "composition": [
+        { "name": "energía", "amount": 377, "unit": "kcal" },
+        { "name": "grasas", "amount": 5, "unit": "g" },
+        { "name": "grasas saturadas", "amount": 0.9, "unit": "g" },
+        { "name": "grasas monoinsaturadas", "amount": 3.2, "unit": "g" },
+        { "name": "grasas poliinsaturadas", "amount": 0.9, "unit": "g" },
+        { "name": "hidratos de carbono", "amount": 65, "unit": "g" },
+        { "name": "azúcares", "amount": 1, "unit": "g" },
+        { "name": "fibra alimentaria", "amount": 9, "unit": "g" },
+        { "name": "proteínas", "amount": 13, "unit": "g" },
+        { "name": "sal", "amount": 1.6, "unit": "g" }
+      ]
+    },
+    { "id": "pollo", "unit": "g", "name": "pollo", "storeId": "supermercado" },
+    { "id": "pavo", "unit": "g", "name": "pavo", "storeId": "supermercado" },
+    {
+      "id": "arroz-integral",
+      "unit": "vasito",
+      "name": "arroz integral",
+      "storeId": "supermercado",
+      "portion": { "label": "1 vasito", "grams": 125 },
+      "subIngredients": [
+        {
+          "name": "arroz integral cocido",
+          "percentage": 97,
+          "subIngredients": [{ "name": "arroz integral" }, { "name": "agua" }]
+        },
+        { "name": "aceite de girasol" },
+        { "name": "sal" },
+        { "name": "emulgente: lecitina de girasol" }
+      ],
+      "composition": [
+        { "name": "energía", "amount": 172, "unit": "kcal" },
+        { "name": "valor energético", "amount": 717, "unit": "kJ" },
+        { "name": "grasas", "amount": 3, "unit": "g" },
+        { "name": "grasas saturadas", "amount": 0.5, "unit": "g" },
+        { "name": "hidratos de carbono", "amount": 32, "unit": "g" },
+        { "name": "azúcares", "amount": 0.6, "unit": "g" },
+        { "name": "fibra alimentaria", "amount": 1, "unit": "g" },
+        { "name": "proteínas", "amount": 4, "unit": "g" },
+        { "name": "sal", "amount": 0.6, "unit": "g" }
+      ]
+    },
+    {
+      "id": "quinoa",
+      "unit": "vasito",
+      "name": "quinoa",
+      "storeId": "supermercado",
+      "portion": { "label": "1 vasito", "grams": 125 },
+      "subIngredients": [
+        {
+          "name": "quinoa blanca cocida",
+          "percentage": 92,
+          "subIngredients": [{ "name": "quinoa blanca" }, { "name": "agua" }]
+        },
+        {
+          "name": "quinoa roja cocida",
+          "percentage": 6,
+          "subIngredients": [{ "name": "quinoa roja" }, { "name": "agua" }]
+        },
+        { "name": "aceite de oliva virgen" },
+        { "name": "sal" },
+        { "name": "emulgente: lecitina de girasol" }
+      ],
+      "composition": [
+        { "name": "energía", "amount": 160, "unit": "kcal" },
+        { "name": "valor energético", "amount": 671, "unit": "kJ" },
+        { "name": "grasas", "amount": 3.6, "unit": "g" },
+        { "name": "grasas saturadas", "amount": 0.3, "unit": "g" },
+        { "name": "hidratos de carbono", "amount": 24, "unit": "g" },
+        { "name": "azúcares", "amount": 1.2, "unit": "g" },
+        { "name": "fibra alimentaria", "amount": 3.7, "unit": "g" },
+        { "name": "proteínas", "amount": 6, "unit": "g" },
+        { "name": "sal", "amount": 0.5, "unit": "g" }
+      ]
+    },
+    { "id": "huevo", "unit": "unidad", "name": "huevo", "storeId": "fruteria" },
+    { "id": "avena", "unit": "g", "name": "avena", "storeId": "fruteria" },
+    { "id": "chia", "unit": "g", "name": "chía", "storeId": "fruteria" },
+    {
+      "id": "lentejas-cocidas",
+      "unit": "g",
+      "name": "lentejas cocidas",
+      "storeId": "fruteria",
+      "subIngredients": [
+        { "name": "lentejas", "percentage": 98 },
+        { "name": "agua", "percentage": 1.8 },
+        { "name": "sal" },
+        { "name": "conservante E-202" }
+      ],
+      "composition": [
+        { "name": "energía", "amount": 152, "unit": "kcal" },
+        { "name": "grasas", "amount": 0.85, "unit": "g" },
+        { "name": "grasas saturadas", "amount": 0.12, "unit": "g" },
+        { "name": "hidratos de carbono", "amount": 20.3, "unit": "g" },
+        { "name": "azúcares", "amount": 0.55, "unit": "g" },
+        { "name": "proteínas", "amount": 11.6, "unit": "g" },
+        { "name": "sodio", "amount": 401, "unit": "mg" }
+      ]
+    },
+    {
+      "id": "garbanzos",
+      "unit": "g",
+      "name": "garbanzos",
+      "storeId": "fruteria",
+      "subIngredients": [
+        { "name": "garbanzos", "percentage": 98 },
+        { "name": "agua", "percentage": 1.8 },
+        { "name": "sal" },
+        { "name": "conservante E-202" }
+      ],
+      "composition": [
+        { "name": "energía", "amount": 153, "unit": "kcal" },
+        { "name": "grasas", "amount": 2.5, "unit": "g" },
+        { "name": "grasas saturadas", "amount": 0.16, "unit": "g" },
+        { "name": "hidratos de carbono", "amount": 19.1, "unit": "g" },
+        { "name": "azúcares", "amount": 1.1, "unit": "g" },
+        { "name": "proteínas", "amount": 9.4, "unit": "g" },
+        { "name": "sodio", "amount": 244, "unit": "mg" }
+      ]
+    },
+    {
+      "id": "crema-de-verduras",
+      "unit": "g",
+      "packaging": {"grams": 500, "kind": "pote", "ml": 500},
       "name": "crema de verduras",
       "storeId": "fruteria",
       "subIngredients": [
@@ -64,55 +202,33 @@
         { "name": "sodio", "amount": 83, "unit": "mg" }
       ]
     },
-    { "name": "espárrago", "storeId": "fruteria" },
     {
-      "name": "garbanzos",
+      "id": "crema-de-calabaza",
+      "unit": "g",
+      "packaging": {"grams": 500, "kind": "pote", "ml": 500},
+      "name": "crema de calabaza",
       "storeId": "fruteria",
       "subIngredients": [
-        { "name": "garbanzos", "percentage": 98 },
-        { "name": "agua", "percentage": 1.8 },
-        { "name": "sal" },
-        { "name": "conservante E-202" }
+        { "name": "calabaza", "percentage": 52 },
+        { "name": "agua" },
+        { "name": "patata" },
+        { "name": "cebolla" },
+        { "name": "aceite de oliva" },
+        { "name": "sal" }
       ],
       "composition": [
-        { "name": "energía", "amount": 153, "unit": "kcal" },
-        { "name": "grasas", "amount": 2.5, "unit": "g" },
-        { "name": "grasas saturadas", "amount": 0.16, "unit": "g" },
-        { "name": "hidratos de carbono", "amount": 19.1, "unit": "g" },
-        { "name": "azúcares", "amount": 1.1, "unit": "g" },
-        { "name": "proteínas", "amount": 9.4, "unit": "g" },
-        { "name": "sodio", "amount": 244, "unit": "mg" }
+        { "name": "energía", "amount": 40, "unit": "kcal" },
+        { "name": "grasas", "amount": 2.3, "unit": "g" },
+        { "name": "grasas saturadas", "amount": 0.35, "unit": "g" },
+        { "name": "hidratos de carbono", "amount": 3.6, "unit": "g" },
+        { "name": "azúcares", "amount": 2.1, "unit": "g" },
+        { "name": "proteínas", "amount": 0.73, "unit": "g" },
+        { "name": "sodio", "amount": 196, "unit": "mg" }
       ]
     },
-    { "name": "huevo", "storeId": "fruteria" },
-    { "name": "judías verdes", "storeId": "fruteria" },
-    { "name": "kiwi", "storeId": "fruteria" },
     {
-      "name": "lentejas cocidas",
-      "storeId": "fruteria",
-      "subIngredients": [
-        { "name": "lentejas", "percentage": 98 },
-        { "name": "agua", "percentage": 1.8 },
-        { "name": "sal" },
-        { "name": "conservante E-202" }
-      ],
-      "composition": [
-        { "name": "energía", "amount": 152, "unit": "kcal" },
-        { "name": "grasas", "amount": 0.85, "unit": "g" },
-        { "name": "grasas saturadas", "amount": 0.12, "unit": "g" },
-        { "name": "hidratos de carbono", "amount": 20.3, "unit": "g" },
-        { "name": "azúcares", "amount": 0.55, "unit": "g" },
-        { "name": "proteínas", "amount": 11.6, "unit": "g" },
-        { "name": "sodio", "amount": 401, "unit": "mg" }
-      ]
-    },
-    { "name": "naranja", "storeId": "fruteria" },
-    { "name": "patata", "storeId": "fruteria" },
-    { "name": "pepino", "storeId": "fruteria" },
-    { "name": "pera", "storeId": "fruteria" },
-    { "name": "pimiento rojo", "storeId": "fruteria" },
-    { "name": "plátano", "storeId": "fruteria" },
-    {
+      "id": "salsa-romesco",
+      "unit": "g",
       "name": "salsa romesco",
       "storeId": "fruteria",
       "subIngredients": [
@@ -167,93 +283,34 @@
         { "name": "sal", "amount": 0.27, "unit": "g" }
       ]
     },
-    { "name": "tomate", "storeId": "fruteria" },
-    { "name": "zanahoria", "storeId": "fruteria" },
-    { "name": "almendras", "storeId": "supermercado" },
-    { "name": "AOVE", "storeId": "supermercado" },
+    { "id": "platano", "unit": "unidad", "name": "plátano", "storeId": "fruteria" },
+    { "id": "kiwi", "unit": "unidad", "name": "kiwi", "storeId": "fruteria" },
+    { "id": "pera", "unit": "unidad", "name": "pera", "storeId": "fruteria" },
+    { "id": "naranja", "unit": "unidad", "name": "naranja", "storeId": "fruteria" },
+    { "id": "aguacate", "unit": "unidad", "name": "aguacate", "storeId": "fruteria" },
+    { "id": "arandanos", "unit": "g", "name": "arándanos", "storeId": "fruteria" },
+    { "id": "tomate", "unit": "unidad", "name": "tomate", "storeId": "fruteria" },
+    { "id": "pepino", "unit": "unidad", "name": "pepino", "storeId": "fruteria" },
+    { "id": "brocoli", "unit": "g", "name": "brócoli", "storeId": "fruteria" },
+    { "id": "coliflor", "unit": "g", "name": "coliflor", "storeId": "fruteria" },
+    { "id": "berenjena", "unit": "g", "name": "berenjena", "storeId": "fruteria" },
+    { "id": "calabacin", "unit": "g", "name": "calabacín", "storeId": "fruteria" },
+    { "id": "champinones", "unit": "g", "name": "champiñones", "storeId": "fruteria" },
+    { "id": "judias-verdes", "unit": "g", "name": "judías verdes", "storeId": "fruteria" },
+    { "id": "pimiento-rojo", "unit": "g", "name": "pimiento rojo", "storeId": "fruteria" },
+    { "id": "esparrago", "unit": "g", "name": "espárrago", "storeId": "fruteria" },
+    { "id": "zanahoria", "unit": "g", "name": "zanahoria", "storeId": "fruteria" },
+    { "id": "cebolla", "unit": "g", "name": "cebolla", "storeId": "fruteria" },
+    { "id": "ajo", "unit": "diente", "name": "ajo", "storeId": "fruteria" },
+    { "id": "patata", "unit": "g", "name": "patata", "storeId": "fruteria" },
+    { "id": "boniato", "unit": "g", "name": "boniato", "storeId": "fruteria" },
+    { "id": "lomo-de-cerdo", "unit": "g", "name": "lomo de cerdo", "storeId": "carniceria" },
+    { "id": "hamburguesa-de-ternera", "unit": "g", "name": "hamburguesa de ternera", "storeId": "carniceria" },
+    { "id": "salmon", "unit": "g", "packaging": {"grams": 150, "kind": "porción"}, "name": "salmón", "storeId": "pescaderia" },
+    { "id": "merluza-fresca", "unit": "g", "packaging": {"grams": 180, "kind": "porción"}, "name": "merluza fresca", "storeId": "pescaderia" },
     {
-      "name": "kéfir",
-      "storeId": "supermercado",
-      "composition": [
-        { "name": "energía", "amount": 65, "unit": "kcal" },
-        { "name": "valor energético", "amount": 271, "unit": "kJ" },
-        { "name": "grasas", "amount": 3.6, "unit": "g" },
-        { "name": "grasas saturadas", "amount": 2.4, "unit": "g" },
-        { "name": "hidratos de carbono", "amount": 3.5, "unit": "g" },
-        { "name": "azúcares", "amount": 3.5, "unit": "g" },
-        { "name": "proteínas", "amount": 4.6, "unit": "g" },
-        { "name": "sal", "amount": 0.11, "unit": "g" },
-        { "name": "vitamina B6", "amount": 0.21, "unit": "mg" },
-        { "name": "vitamina B12", "amount": 0.38, "unit": "µg" },
-        { "name": "calcio", "amount": 120, "unit": "mg" }
-      ]
-    },
-    { "name": "nueces", "storeId": "supermercado" },
-    {
-      "name": "pan integral",
-      "storeId": "supermercado",
-      "portion": { "label": "1 tostada", "grams": 13 },
-      "composition": [
-        { "name": "energía", "amount": 377, "unit": "kcal" },
-        { "name": "grasas", "amount": 5, "unit": "g" },
-        { "name": "grasas saturadas", "amount": 0.9, "unit": "g" },
-        { "name": "grasas monoinsaturadas", "amount": 3.2, "unit": "g" },
-        { "name": "grasas poliinsaturadas", "amount": 0.9, "unit": "g" },
-        { "name": "hidratos de carbono", "amount": 65, "unit": "g" },
-        { "name": "azúcares", "amount": 1, "unit": "g" },
-        { "name": "fibra alimentaria", "amount": 9, "unit": "g" },
-        { "name": "proteínas", "amount": 13, "unit": "g" },
-        { "name": "sal", "amount": 1.6, "unit": "g" }
-      ]
-    },
-    { "name": "pavo", "storeId": "supermercado" },
-    { "name": "pollo", "storeId": "supermercado" },
-    {
-      "name": "skyr",
-      "storeId": "supermercado",
-      "composition": [
-        { "name": "energía", "amount": 51, "unit": "kcal" },
-        { "name": "valor energético", "amount": 211, "unit": "kJ" },
-        { "name": "grasas", "amount": 0.1, "unit": "g" },
-        { "name": "grasas saturadas", "amount": 0.1, "unit": "g" },
-        { "name": "hidratos de carbono", "amount": 3.4, "unit": "g" },
-        { "name": "azúcares", "amount": 3.4, "unit": "g" },
-        { "name": "fibra alimentaria", "amount": 0, "unit": "g" },
-        { "name": "proteínas", "amount": 9, "unit": "g" },
-        { "name": "sal", "amount": 0.09, "unit": "g" }
-      ]
-    },
-    { "name": "hamburguesa de ternera", "storeId": "carniceria" },
-    { "name": "lomo de cerdo", "storeId": "carniceria" },
-    { "name": "merluza fresca", "storeId": "pescaderia" },
-    { "name": "salmón", "storeId": "pescaderia" },
-    {
-      "name": "arroz integral",
-      "storeId": "supermercado",
-      "portion": { "label": "1 vasito", "grams": 125 },
-      "subIngredients": [
-        {
-          "name": "arroz integral cocido",
-          "percentage": 97,
-          "subIngredients": [{ "name": "arroz integral" }, { "name": "agua" }]
-        },
-        { "name": "aceite de girasol" },
-        { "name": "sal" },
-        { "name": "emulgente: lecitina de girasol" }
-      ],
-      "composition": [
-        { "name": "energía", "amount": 172, "unit": "kcal" },
-        { "name": "valor energético", "amount": 717, "unit": "kJ" },
-        { "name": "grasas", "amount": 3, "unit": "g" },
-        { "name": "grasas saturadas", "amount": 0.5, "unit": "g" },
-        { "name": "hidratos de carbono", "amount": 32, "unit": "g" },
-        { "name": "azúcares", "amount": 0.6, "unit": "g" },
-        { "name": "fibra alimentaria", "amount": 1, "unit": "g" },
-        { "name": "proteínas", "amount": 4, "unit": "g" },
-        { "name": "sal", "amount": 0.6, "unit": "g" }
-      ]
-    },
-    {
+      "id": "guisantes",
+      "unit": "g",
       "name": "guisantes",
       "storeId": "panaderia",
       "subIngredients": [{ "name": "guisantes", "percentage": 100 }],
@@ -267,37 +324,6 @@
         { "name": "fibra alimentaria", "amount": 5, "unit": "g" },
         { "name": "proteínas", "amount": 6, "unit": "g" },
         { "name": "sal", "amount": 0.01, "unit": "g" }
-      ]
-    },
-    {
-      "name": "quinoa",
-      "storeId": "supermercado",
-      "portion": { "label": "1 vasito", "grams": 125 },
-      "subIngredients": [
-        {
-          "name": "quinoa blanca cocida",
-          "percentage": 92,
-          "subIngredients": [{ "name": "quinoa blanca" }, { "name": "agua" }]
-        },
-        {
-          "name": "quinoa roja cocida",
-          "percentage": 6,
-          "subIngredients": [{ "name": "quinoa roja" }, { "name": "agua" }]
-        },
-        { "name": "aceite de oliva virgen" },
-        { "name": "sal" },
-        { "name": "emulgente: lecitina de girasol" }
-      ],
-      "composition": [
-        { "name": "energía", "amount": 160, "unit": "kcal" },
-        { "name": "valor energético", "amount": 671, "unit": "kJ" },
-        { "name": "grasas", "amount": 3.6, "unit": "g" },
-        { "name": "grasas saturadas", "amount": 0.3, "unit": "g" },
-        { "name": "hidratos de carbono", "amount": 24, "unit": "g" },
-        { "name": "azúcares", "amount": 1.2, "unit": "g" },
-        { "name": "fibra alimentaria", "amount": 3.7, "unit": "g" },
-        { "name": "proteínas", "amount": 6, "unit": "g" },
-        { "name": "sal", "amount": 0.5, "unit": "g" }
       ]
     }
   ]

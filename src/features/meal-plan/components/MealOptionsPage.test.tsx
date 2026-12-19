@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import diet from '../../../../data/diet.json';
 import { catalogs, isMealType } from '../catalogs';
+import { describeMeal } from '../ingredients';
 import { getMealImage } from '../mealPlan';
 import type { MealType } from '../types';
 import { MealOptionsPage } from './MealOptionsPage';
@@ -16,10 +17,11 @@ function expectSectionMatches(sectionEl: HTMLElement, type: MealType) {
   );
   const cards = section.getAllByRole('article');
   expect(cards).toHaveLength(catalogs[type].options.length);
-  catalogs[type].options.forEach(({ id, title, description }, i) => {
+  catalogs[type].options.forEach((dish, i) => {
+    const { id, title } = dish;
     const card = within(cards[i]);
     expect(card.getByRole('heading', { name: title })).toBeInTheDocument();
-    expect(card.getByText(description)).toBeInTheDocument();
+    expect(card.getByText(describeMeal(dish))).toBeInTheDocument();
     expect(card.getByRole('img', { name: title })).toHaveAttribute('src', getMealImage(type, id));
   });
 }

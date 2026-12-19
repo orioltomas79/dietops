@@ -13,12 +13,14 @@
       "items": {
         "title": "Ingredient",
         "type": "object",
-        "required": ["name", "storeId"],
+        "required": ["id", "name", "storeId", "unit"],
         "additionalProperties": false,
         "description": "An ingredient with a shop, optional reference portion weight, optional label sub-ingredients, and optional composition per 100 g.",
         "examples": [
           {
+            "id": "yogur",
             "name": "yogur",
+            "unit": "g",
             "storeId": "supermercado",
             "portion": { "label": "1 unidad", "grams": 125 },
             "subIngredients": [
@@ -33,6 +35,25 @@
           }
         ],
         "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "unit": {
+            "title": "IngredientUnit",
+            "description": "All recipes use the same unit for this ingredient.",
+            "enum": ["g", "unidad", "tostada", "vasito", "diente"]
+          },
+          "packaging": {
+            "title": "Packaging",
+            "type": "object",
+            "description": "Shopping guidance for gram totals. For pots, grams represent the approximate yield in ml-sized containers.",
+            "required": ["kind", "grams"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["unidad", "porción", "pote"] },
+              "grams": { "type": "number", "exclusiveMinimum": 0 },
+              "ml": { "type": "number", "exclusiveMinimum": 0 },
+              "perPack": { "type": "integer", "minimum": 2 }
+            }
+          },
           "name": { "$ref": "#/definitions/name" },
           "storeId": { "$ref": "../store-id.schema.json" },
           "portion": { "$ref": "#/definitions/portion" },

@@ -4,12 +4,22 @@
     {
       "id": "kefir-arandanos",
       "title": "Kéfir con arándanos y nueces",
-      "description": "Kéfir (250 g), nueces (20 g) y arándanos (100-150 g)."
+      "description": "Kéfir ({kefir}), nueces ({nueces}) y arándanos ({arandanos}).",
+      "ingredients": {
+        "kefir": 250,
+        "nueces": 20,
+        "arandanos": { "min": 100, "max": 150 }
+      }
     },
     {
       "id": "kefir-pera",
       "title": "Kéfir con pera y almendras",
-      "description": "Kéfir (250 g), almendras (20 g) y pera (1 unidad)."
+      "description": "Kéfir ({kefir}), almendras ({almendras}) y pera ({pera}).",
+      "ingredients": {
+        "kefir": 250,
+        "almendras": 20,
+        "pera": 1
+      }
     }
   ]
 }

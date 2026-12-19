@@ -12,28 +12,14 @@
       "minItems": 5,
       "maxItems": 5,
       "items": {
-        "title": "Store",
+        "title": "StoreInfo",
         "type": "object",
-        "required": ["id", "name", "description", "products"],
+        "required": ["id", "name", "description"],
         "additionalProperties": false,
         "properties": {
           "id": { "$ref": "../store-id.schema.json" },
           "name": { "$ref": "#/definitions/text" },
-          "description": { "$ref": "#/definitions/text" },
-          "products": {
-            "type": "array",
-            "items": {
-              "title": "Product",
-              "type": "object",
-              "required": ["id", "name", "quantity"],
-              "additionalProperties": false,
-              "properties": {
-                "id": { "$ref": "#/definitions/text" },
-                "name": { "$ref": "#/definitions/text" },
-                "quantity": { "$ref": "#/definitions/text" }
-              }
-            }
-          }
+          "description": { "$ref": "#/definitions/text" }
         }
       }
     }

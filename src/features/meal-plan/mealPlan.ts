@@ -1,6 +1,7 @@
 import diet from '../../../data/diet.json';
 import type { MealSlot } from '../../data.generated';
-import { catalogs, isMealType } from './catalogs';
+import { catalogs, isMealType, scheduledOption } from './catalogs';
+import { describeMeal } from './ingredients';
 import type { Meal, MealType, Weekday } from './types';
 
 const slots: readonly MealSlot[] = diet.slots.map(({ type, ...slot }) => {
@@ -41,7 +42,9 @@ export function getMealOptionGroups() {
       ...slot,
       options: catalogs[type].options.map((dish) => ({
         ...slot,
-        ...dish,
+        id: dish.id,
+        title: dish.title,
+        description: describeMeal(dish),
         image: getMealImage(type, dish.id),
       })),
     };
@@ -53,14 +56,12 @@ export function getMealsForDate(date: Date): Meal[] {
   const day = diet.days[weekday];
 
   return slots.map((slot) => {
-    const id = day[slot.type];
-    const dish = catalogs[slot.type].options.find((option) => option.id === id);
-    if (!dish) throw new Error(`${weekday}.${slot.type}: unknown option "${id}"`);
+    const dish = scheduledOption(day, slot.type);
     return {
       ...slot,
       title: dish.title,
-      description: dish.description,
-      image: getMealImage(slot.type, id),
+      description: describeMeal(dish),
+      image: getMealImage(slot.type, dish.id),
     };
   });
 }

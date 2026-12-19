@@ -3,6 +3,7 @@ import ingredients from '../../../data/meal-options/ingredients.json';
 import ingredientsSchema from '../../../data/meal-options/ingredients.schema.json';
 import type { IngredientData, Portion, SubIngredient } from '../../data.generated';
 import { dataSchema } from '../../test/dataSchema';
+import { indexIngredients } from './ingredients';
 
 const validateSchema = dataSchema.compile<IngredientData>(ingredientsSchema);
 
@@ -30,6 +31,15 @@ function validate(data: unknown): boolean {
 }
 
 describe('ingredients.json', () => {
+  const base = { id: 'yogur', unit: 'g' };
+  const sample = { ...base, name: 'yogur', storeId: 'supermercado' };
+
+  it('rejects duplicate IDs, missing IDs and unsupported units', () => {
+    expect(() => indexIngredients([sample, sample])).toThrow('Duplicate ingredient');
+    expect(validate({ ingredients: [{ name: 'yogur', storeId: 'supermercado', unit: 'g' }] })).toBe(false);
+    expect(validate({ ingredients: [{ ...sample, unit: 'invalid' }] })).toBe(false);
+  });
+
   it('matches the ingredient schema', () => {
     const valid = validate(ingredients);
 
@@ -45,9 +55,11 @@ describe('ingredients.json', () => {
     expect(
       validate({
         ingredients: [
-          { name: 'patata', storeId: 'fruteria' },
-          { name: 'manzana', storeId: 'fruteria', subIngredients: [], composition: [] },
+          { id: 'patata', unit: 'g', name: 'patata', storeId: 'fruteria' },
+          { id: 'manzana', unit: 'unidad', name: 'manzana', storeId: 'fruteria', subIngredients: [], composition: [] },
           {
+            id: 'lentejas-cocidas',
+            unit: 'g',
             name: 'lentejas cocidas',
             storeId: 'fruteria',
             portion: { label: '1 ración', grams: { min: 150, max: 200 } },
@@ -76,22 +88,22 @@ describe('ingredients.json', () => {
     { ingredients: [' \t\n'] },
     { ingredients: [42] },
     { ingredients: ['patata'] },
-    { ingredients: [{ name: ' ', storeId: 'fruteria' }] },
-    { ingredients: [{ storeId: 'fruteria', composition: [] }] },
-    { ingredients: [{ name: 'yogur' }] },
-    { ingredients: [{ name: 'yogur', storeId: 'otro' }] },
-    { ingredients: [{ name: 'yogur', storeId: 'supermercado', composition: [{ name: ' ', amount: 1, unit: 'g' }] }] },
-    { ingredients: [{ name: 'yogur', storeId: 'supermercado', composition: [{ name: 'proteínas', amount: 1, unit: '%' }] }] },
-    { ingredients: [{ name: 'yogur', storeId: 'supermercado', composition: [{ name: 'proteínas', amount: -1, unit: 'g' }] }] },
-    { ingredients: [{ name: 'yogur', storeId: 'supermercado', composition: [{ name: 'proteínas', amount: { min: -1, max: 2 }, unit: 'g' }] }] },
-    { ingredients: [{ name: 'yogur', storeId: 'supermercado', composition: [{ name: 'proteínas', amount: { min: 1 }, unit: 'g' }] }] },
-    { ingredients: [{ name: 'yogur', storeId: 'supermercado', composition: [{ name: 'proteínas', amount: { max: 2 }, unit: 'g' }] }] },
-    { ingredients: [{ name: 'yogur', storeId: 'supermercado', composition: [{ name: 'proteínas', amount: { min: 2, max: 1 }, unit: 'g' }] }] },
-    { ingredients: [{ name: 'lentejas', storeId: 'fruteria', subIngredients: [{ name: ' ' }] }] },
-    { ingredients: [{ name: 'lentejas', storeId: 'fruteria', subIngredients: [{ name: 'agua', percentage: -1 }] }] },
-    { ingredients: [{ name: 'lentejas', storeId: 'fruteria', subIngredients: [{ name: 'agua', percentage: 101 }] }] },
-    { ingredients: [{ name: 'lentejas', storeId: 'fruteria', subIngredients: [{ name: 'agua', percentage: { min: 10, max: 5 } }] }] },
-    { ingredients: [{ name: 'lentejas', storeId: 'fruteria', subIngredients: [{ name: 'agua', percentage: { min: 0, max: 101 } }] }] },
+    { ingredients: [{ ...base, name: ' ', storeId: 'fruteria' }] },
+    { ingredients: [{ ...base, storeId: 'fruteria', composition: [] }] },
+    { ingredients: [{ ...base, name: 'yogur' }] },
+    { ingredients: [{ ...base, name: 'yogur', storeId: 'otro' }] },
+    { ingredients: [{ ...sample, composition: [{ name: ' ', amount: 1, unit: 'g' }] }] },
+    { ingredients: [{ ...sample, composition: [{ name: 'proteínas', amount: 1, unit: '%' }] }] },
+    { ingredients: [{ ...sample, composition: [{ name: 'proteínas', amount: -1, unit: 'g' }] }] },
+    { ingredients: [{ ...sample, composition: [{ name: 'proteínas', amount: { min: -1, max: 2 }, unit: 'g' }] }] },
+    { ingredients: [{ ...sample, composition: [{ name: 'proteínas', amount: { min: 1 }, unit: 'g' }] }] },
+    { ingredients: [{ ...sample, composition: [{ name: 'proteínas', amount: { max: 2 }, unit: 'g' }] }] },
+    { ingredients: [{ ...sample, composition: [{ name: 'proteínas', amount: { min: 2, max: 1 }, unit: 'g' }] }] },
+    { ingredients: [{ ...base, name: 'lentejas', storeId: 'fruteria', subIngredients: [{ name: ' ' }] }] },
+    { ingredients: [{ ...base, name: 'lentejas', storeId: 'fruteria', subIngredients: [{ name: 'agua', percentage: -1 }] }] },
+    { ingredients: [{ ...base, name: 'lentejas', storeId: 'fruteria', subIngredients: [{ name: 'agua', percentage: 101 }] }] },
+    { ingredients: [{ ...base, name: 'lentejas', storeId: 'fruteria', subIngredients: [{ name: 'agua', percentage: { min: 10, max: 5 } }] }] },
+    { ingredients: [{ ...base, name: 'lentejas', storeId: 'fruteria', subIngredients: [{ name: 'agua', percentage: { min: 0, max: 101 } }] }] },
     {
       ingredients: [
         {
@@ -103,9 +115,9 @@ describe('ingredients.json', () => {
         },
       ],
     },
-    { ingredients: [{ name: 'pan integral', storeId: 'supermercado', portion: { label: ' ', grams: 13 } }] },
-    { ingredients: [{ name: 'pan integral', storeId: 'supermercado', portion: { label: '1 tostada', grams: 0 } }] },
-    { ingredients: [{ name: 'pan integral', storeId: 'supermercado', portion: { label: '1 tostada', grams: { min: 20, max: 10 } } }] },
+    { ingredients: [{ ...base, name: 'pan integral', storeId: 'supermercado', portion: { label: ' ', grams: 13 } }] },
+    { ingredients: [{ ...base, name: 'pan integral', storeId: 'supermercado', portion: { label: '1 tostada', grams: 0 } }] },
+    { ingredients: [{ ...base, name: 'pan integral', storeId: 'supermercado', portion: { label: '1 tostada', grams: { min: 20, max: 10 } } }] },
   ])('rejects invalid ingredient data %#', (data) => {
     expect(validate(data)).toBe(false);
   });

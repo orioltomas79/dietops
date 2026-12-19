@@ -11,18 +11,22 @@ type StoredShoppingList = {
 
 const availableProductIds = new Set(STORES.flatMap((store) => store.products.map((product) => product.id)));
 
-const isCurrentShoppingList = (value: unknown): value is StoredShoppingList => {
+function decodeShoppingList(value: unknown): StoredShoppingList | undefined {
   if (typeof value !== 'object' || value === null || !('revision' in value) || !('productIds' in value)) {
-    return false;
+    return undefined;
   }
   const { revision, productIds } = value;
-  return (
-    revision === SHOPPING_LIST_REVISION &&
-    Array.isArray(productIds) &&
-    productIds.every((id) => typeof id === 'string' && availableProductIds.has(id)) &&
-    new Set(productIds).size === productIds.length
-  );
-};
+  if (
+    revision !== SHOPPING_LIST_REVISION ||
+    !Array.isArray(productIds) ||
+    !productIds.every((id) => typeof id === 'string') ||
+    new Set(productIds).size !== productIds.length
+  ) {
+    return undefined;
+  }
+  // A menu change can remove one ingredient without invalidating the rest of the list.
+  return { revision, productIds: productIds.filter((id) => availableProductIds.has(id)) };
+}
 
 export type ShoppingList = {
   /** Ids of the products the user marked as "to buy". */
@@ -34,7 +38,7 @@ export function useShoppingList(): ShoppingList {
   const [savedList, setSavedList] = useLocalStorageState<StoredShoppingList>(
     SHOPPING_LIST_STORAGE_KEY,
     { revision: SHOPPING_LIST_REVISION, productIds: [] },
-    isCurrentShoppingList,
+    decodeShoppingList,
   );
 
   const toBuy = useMemo(() => new Set(savedList.productIds), [savedList.productIds]);

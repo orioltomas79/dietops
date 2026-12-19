@@ -4,12 +4,30 @@
     {
       "id": "skyr-avena",
       "title": "Skyr con avena, naranja y nueces, y huevo duro",
-      "description": "Huevo duro (2 unidades), skyr (200 g), avena (40-50 g), chía (10 g), nueces (15 g), naranja (1 unidad) y plátano (1 unidad)."
+      "description": "Huevo duro ({huevo}), skyr ({skyr}), avena ({avena}), chía ({chia}), nueces ({nueces}), naranja ({naranja}) y plátano ({platano}).",
+      "ingredients": {
+        "huevo": 2,
+        "skyr": 200,
+        "avena": { "min": 40, "max": 50 },
+        "chia": 10,
+        "nueces": 15,
+        "naranja": 1,
+        "platano": 1
+      }
     },
     {
       "id": "pan-aguacate",
       "title": "Pan integral con aguacate y huevo duro, y skyr con chía, kiwi y almendras",
-      "description": "Pan integral (2 tostadas), aguacate (½ unidad), huevo duro (2 unidades), skyr (100 g), chía (10 g), kiwi (1 unidad) y almendras (15 g)."
+      "description": "Pan integral ({pan-integral}), aguacate ({aguacate}), huevo duro ({huevo}), skyr ({skyr}), chía ({chia}), kiwi ({kiwi}) y almendras ({almendras}).",
+      "ingredients": {
+        "pan-integral": 2,
+        "aguacate": 0.5,
+        "huevo": 2,
+        "skyr": 100,
+        "chia": 10,
+        "kiwi": 1,
+        "almendras": 15
+      }
     }
   ]
 }

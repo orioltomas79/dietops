@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import diet from '../../../data/diet.json';
 import breakfast from '../../../data/meal-options/meals/breakfast.json';
+import { describeMeal } from './ingredients';
 import { getMealImage, getMealOptionGroups, getMealsForDate, getWeekday } from './mealPlan';
 
 describe('getMealOptionGroups', () => {
@@ -52,9 +53,11 @@ describe('getMealsForDate', () => {
     ['lunes', 6], ['martes', 7], ['viernes', 10], ['domingo', 5],
   ] as const)('shows the breakfast assigned to %s, including shared recipes', (weekday, date) => {
     const id = diet.days[weekday].breakfast;
-    const { title, description } = breakfast.options.find((option) => option.id === id)!;
+    const option = breakfast.options.find((option) => option.id === id)!;
     const meals = getMealsForDate(new Date(2025, 0, date));
-    expect(meals.find((meal) => meal.type === 'breakfast')).toMatchObject({ title, description });
+    expect(meals.find((meal) => meal.type === 'breakfast')).toMatchObject({
+      title: option.title, description: describeMeal(option),
+    });
   });
 
   it('gives the same local image to different days sharing an option', () => {
