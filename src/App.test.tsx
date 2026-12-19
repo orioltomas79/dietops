@@ -26,7 +26,9 @@ afterEach(() => {
 
 describe('daily plan', () => {
   function expectMealsForDay(day: number) {
-    const titles = screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
+    const titles = screen
+      .getAllByRole('heading', { level: 3 })
+      .map((heading) => heading.textContent);
     expect(titles).toEqual(getMealsForDate(new Date(2025, 0, day)).map((meal) => meal.title));
   }
 
@@ -47,7 +49,9 @@ describe('daily plan', () => {
   it('catches up when a suspended tab becomes visible', () => {
     render(<App />);
     vi.setSystemTime(new Date(2025, 0, 9, 8));
-    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
     expect(screen.getByText('9 de enero de 2025')).toBeInTheDocument();
     expectMealsForDay(9);
   });
@@ -58,11 +62,15 @@ describe('daily plan', () => {
     await user.click(screen.getByRole('button', { name: 'Ir al día siguiente' }));
 
     vi.setSystemTime(new Date(2025, 0, 7, 8));
-    act(() => { window.dispatchEvent(new Event('focus')); });
+    act(() => {
+      window.dispatchEvent(new Event('focus'));
+    });
     expect(screen.getByText('Hoy')).toBeInTheDocument();
 
     vi.setSystemTime(new Date(2025, 0, 8, 8));
-    act(() => { window.dispatchEvent(new Event('focus')); });
+    act(() => {
+      window.dispatchEvent(new Event('focus'));
+    });
     expect(screen.getByText('7 de enero de 2025')).toBeInTheDocument();
     expect(screen.queryByText('Hoy')).not.toBeInTheDocument();
   });
@@ -71,20 +79,26 @@ describe('daily plan', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: '6 de enero de 2025' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: '6 de enero de 2025' }),
+    ).toBeInTheDocument();
     expect(screen.getByText('Hoy')).toBeInTheDocument();
     expectMealsForDay(6);
 
     await user.click(screen.getByRole('button', { name: 'Ir al día siguiente' }));
 
-    expect(screen.getByRole('heading', { level: 1, name: '7 de enero de 2025' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: '7 de enero de 2025' }),
+    ).toBeInTheDocument();
     expect(screen.queryByText('Hoy')).not.toBeInTheDocument();
     expectMealsForDay(7);
 
     await user.click(screen.getByRole('button', { name: 'Ir al día anterior' }));
     await user.click(screen.getByRole('button', { name: 'Ir al día anterior' }));
 
-    expect(screen.getByRole('heading', { level: 1, name: '5 de enero de 2025' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: '5 de enero de 2025' }),
+    ).toBeInTheDocument();
     expectMealsForDay(5);
   });
 });
@@ -97,36 +111,51 @@ describe('navigation', () => {
     await user.click(screen.getByRole('button', { name: 'Ir al día siguiente' }));
     await user.click(screen.getByRole('link', { name: /Lista de compra/ }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Lista de la compra' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Lista de la compra' }),
+    ).toBeInTheDocument();
     expect(window.location.hash).toBe('#/compra');
-    expect(screen.getByRole('link', { name: /Lista de compra/ })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: /Lista de compra/ })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
 
     const [product] = products;
     await user.click(productButton(product, false));
     await user.click(screen.getByRole('link', { name: 'Opciones de comidas' }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Opciones de comidas' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Opciones de comidas' }),
+    ).toBeInTheDocument();
     expect(window.location.hash).toBe('#/opciones');
-    expect(screen.getByRole('link', { current: 'page' })).toHaveAccessibleName('Opciones de comidas');
+    expect(screen.getByRole('link', { current: 'page' })).toHaveAccessibleName(
+      'Opciones de comidas',
+    );
     await user.click(screen.getByRole('link', { name: /Lista de compra.*1 por comprar/ }));
     await screen.findByRole('heading', { level: 1, name: 'Lista de la compra' });
     expect(productButton(product, true)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: 'Plan diario' }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: '7 de enero de 2025' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: '7 de enero de 2025' }),
+    ).toBeInTheDocument();
   });
 
   it('opens the shopping list directly from the URL', () => {
     window.location.hash = '#/compra';
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Lista de la compra' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Lista de la compra' }),
+    ).toBeInTheDocument();
   });
 
   it('opens the meal options directly from the URL', () => {
     window.location.hash = '#/opciones';
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Opciones de comidas' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Opciones de comidas' }),
+    ).toBeInTheDocument();
   });
 });
 
@@ -142,7 +171,9 @@ describe('shopping list', () => {
     await user.click(productButton(second, false));
 
     expect(productButton(first, true)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Lista de compra.*2 por comprar/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Lista de compra.*2 por comprar/ }),
+    ).toBeInTheDocument();
     expect(JSON.parse(window.localStorage.getItem(SHOPPING_LIST_STORAGE_KEY)!)).toEqual({
       revision: SHOPPING_LIST_REVISION,
       productIds: [first.id, second.id],
@@ -157,31 +188,43 @@ describe('shopping list', () => {
   });
 
   it('restores selections after reload with the same revision', () => {
-    window.localStorage.setItem(SHOPPING_LIST_STORAGE_KEY, JSON.stringify({
-      revision: SHOPPING_LIST_REVISION,
-      productIds: [first.id],
-    }));
+    window.localStorage.setItem(
+      SHOPPING_LIST_STORAGE_KEY,
+      JSON.stringify({
+        revision: SHOPPING_LIST_REVISION,
+        productIds: [first.id],
+      }),
+    );
     window.location.hash = '#/compra';
     const { unmount } = render(<App />);
 
     expect(productButton(first, true)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Lista de compra.*1 por comprar/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Lista de compra.*1 por comprar/ }),
+    ).toBeInTheDocument();
     unmount();
     render(<App />);
     expect(productButton(first, true)).toBeInTheDocument();
   });
 
   it('keeps checked products that are still needed after the menu changes', () => {
-    window.localStorage.setItem(SHOPPING_LIST_STORAGE_KEY, JSON.stringify({
-      revision: SHOPPING_LIST_REVISION,
-      productIds: ['removed-from-menu', first.id],
-    }));
+    window.localStorage.setItem(
+      SHOPPING_LIST_STORAGE_KEY,
+      JSON.stringify({
+        revision: SHOPPING_LIST_REVISION,
+        productIds: ['removed-from-menu', first.id],
+      }),
+    );
     window.location.hash = '#/compra';
     render(<App />);
 
     expect(productButton(first, true)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Lista de compra.*1 por comprar/ })).toBeInTheDocument();
-    expect(JSON.parse(window.localStorage.getItem(SHOPPING_LIST_STORAGE_KEY)!).productIds).toEqual([first.id]);
+    expect(
+      screen.getByRole('link', { name: /Lista de compra.*1 por comprar/ }),
+    ).toBeInTheDocument();
+    expect(JSON.parse(window.localStorage.getItem(SHOPPING_LIST_STORAGE_KEY)!).productIds).toEqual([
+      first.id,
+    ]);
   });
 
   it.each([
@@ -197,7 +240,9 @@ describe('shopping list', () => {
 
     expect(productButton(first, false)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Lista de compra' })).toBeInTheDocument();
-    expect(screen.getByText(`de ${products.length}`, { exact: false }).parentElement).toHaveTextContent('0');
+    expect(
+      screen.getByText(`de ${products.length}`, { exact: false }).parentElement,
+    ).toHaveTextContent('0');
     expect(JSON.parse(window.localStorage.getItem(SHOPPING_LIST_STORAGE_KEY)!)).toEqual({
       revision: SHOPPING_LIST_REVISION,
       productIds: [],

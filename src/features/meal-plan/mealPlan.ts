@@ -24,7 +24,15 @@ export function getMealImage(
   return image;
 }
 
-const WEEKDAYS: readonly Weekday[] = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+const WEEKDAYS: readonly Weekday[] = [
+  'lunes',
+  'martes',
+  'miércoles',
+  'jueves',
+  'viernes',
+  'sábado',
+  'domingo',
+];
 
 /** Monday = 0 ... Sunday = 6, from the local calendar day. */
 function getWeekdayIndex(date: Date): number {

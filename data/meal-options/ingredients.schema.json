@@ -23,10 +23,7 @@
             "unit": "g",
             "storeId": "supermercado",
             "portion": { "label": "1 unidad", "grams": 125 },
-            "subIngredients": [
-              { "name": "leche pasteurizada", "percentage": 98 },
-              { "name": "fermentos lácticos" }
-            ],
+            "subIngredients": [{ "name": "leche pasteurizada", "percentage": 98 }, { "name": "fermentos lácticos" }],
             "composition": [
               { "name": "energía", "amount": 61, "unit": "kcal" },
               { "name": "proteínas", "amount": { "min": 3.5, "max": 4.5 }, "unit": "g" },

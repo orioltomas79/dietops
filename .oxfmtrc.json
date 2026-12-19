@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "singleQuote": true,
+  "semi": true,
+  "sortPackageJson": false,
+  "ignorePatterns": ["package-lock.json", "src/data.generated.ts", "coverage/", "dist/"],
+  "overrides": [
+    {
+      "files": ["data/**/*.json"],
+      "options": { "printWidth": 120 }
+    }
+  ]
+}

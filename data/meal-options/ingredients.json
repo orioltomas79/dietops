@@ -4,7 +4,7 @@
     {
       "id": "skyr",
       "unit": "g",
-      "packaging": {"grams": 100, "kind": "unidad"},
+      "packaging": { "grams": 100, "kind": "unidad" },
       "name": "skyr",
       "storeId": "supermercado",
       "composition": [
@@ -22,7 +22,7 @@
     {
       "id": "kefir",
       "unit": "g",
-      "packaging": {"grams": 125, "kind": "unidad", "perPack": 4},
+      "packaging": { "grams": 125, "kind": "unidad", "perPack": 4 },
       "name": "kéfir",
       "storeId": "supermercado",
       "composition": [
@@ -172,7 +172,7 @@
     {
       "id": "crema-de-verduras",
       "unit": "g",
-      "packaging": {"grams": 500, "kind": "pote", "ml": 500},
+      "packaging": { "grams": 500, "kind": "pote", "ml": 500 },
       "name": "crema de verduras",
       "storeId": "fruteria",
       "subIngredients": [
@@ -205,7 +205,7 @@
     {
       "id": "crema-de-calabaza",
       "unit": "g",
-      "packaging": {"grams": 500, "kind": "pote", "ml": 500},
+      "packaging": { "grams": 500, "kind": "pote", "ml": 500 },
       "name": "crema de calabaza",
       "storeId": "fruteria",
       "subIngredients": [
@@ -306,8 +306,20 @@
     { "id": "boniato", "unit": "g", "name": "boniato", "storeId": "fruteria" },
     { "id": "lomo-de-cerdo", "unit": "g", "name": "lomo de cerdo", "storeId": "carniceria" },
     { "id": "hamburguesa-de-ternera", "unit": "g", "name": "hamburguesa de ternera", "storeId": "carniceria" },
-    { "id": "salmon", "unit": "g", "packaging": {"grams": 150, "kind": "porción"}, "name": "salmón", "storeId": "pescaderia" },
-    { "id": "merluza-fresca", "unit": "g", "packaging": {"grams": 180, "kind": "porción"}, "name": "merluza fresca", "storeId": "pescaderia" },
+    {
+      "id": "salmon",
+      "unit": "g",
+      "packaging": { "grams": 150, "kind": "porción" },
+      "name": "salmón",
+      "storeId": "pescaderia"
+    },
+    {
+      "id": "merluza-fresca",
+      "unit": "g",
+      "packaging": { "grams": 180, "kind": "porción" },
+      "name": "merluza fresca",
+      "storeId": "pescaderia"
+    },
     {
       "id": "guisantes",
       "unit": "g",

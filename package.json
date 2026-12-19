@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
     "generate:types": "node scripts/data-types.mjs",
     "build": "node scripts/data-types.mjs --check && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest"
   },
   "dependencies": {
@@ -24,10 +27,12 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.2.1",
+    "@vitest/coverage-v8": "^5.1.0",
     "ajv": "^8.20.0",
     "axe-core": "^4.14.1",
     "jsdom": "^31.0.0",
     "json-schema-to-typescript": "^16.0.0",
+    "oxfmt": "^0.83.0",
     "oxlint": "^1.92.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",

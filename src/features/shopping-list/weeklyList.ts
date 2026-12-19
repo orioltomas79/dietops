@@ -1,6 +1,11 @@
 import type { Day, MealAmount, MealOption, Packaging, StoreInfo } from '../../data.generated';
 import { isMealType, scheduledOption } from '../meal-plan/catalogs';
-import { formatAmount, ingredients, resolveIngredient, type RecipeIngredient } from '../meal-plan/ingredients';
+import {
+  formatAmount,
+  ingredients,
+  resolveIngredient,
+  type RecipeIngredient,
+} from '../meal-plan/ingredients';
 import type { Store } from './types';
 
 function packageLabel({ grams, kind, ml, perPack }: Packaging, required: number) {
@@ -32,13 +37,18 @@ function shoppingQuantity(ingredient: RecipeIngredient, amount: Total) {
 }
 
 export function scheduledMeals(days: readonly Day[]) {
-  return days.flatMap((day) => Object.keys(day).map((type) => {
-    if (!isMealType(type)) throw new Error(`Unknown meal type "${type}"`);
-    return scheduledOption(day, type);
-  }));
+  return days.flatMap((day) =>
+    Object.keys(day).map((type) => {
+      if (!isMealType(type)) throw new Error(`Unknown meal type "${type}"`);
+      return scheduledOption(day, type);
+    }),
+  );
 }
 
-export function buildShoppingList(stores: readonly StoreInfo[], meals: readonly MealOption[]): Store[] {
+export function buildShoppingList(
+  stores: readonly StoreInfo[],
+  meals: readonly MealOption[],
+): Store[] {
   const totals = new Map<string, Total>();
   for (const dish of meals) {
     for (const id of Object.keys(dish.ingredients)) {

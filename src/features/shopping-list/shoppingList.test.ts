@@ -27,7 +27,9 @@ describe('shopping-list.json', () => {
 
   it('rejects manually maintained product lists', () => {
     const [first, ...rest] = shoppingList.stores;
-    expect(validate({ ...shoppingList, stores: [{ ...first, products: [] }, ...rest] })).toBe(false);
+    expect(validate({ ...shoppingList, stores: [{ ...first, products: [] }, ...rest] })).toBe(
+      false,
+    );
   });
 
   it('rejects unsupported and duplicate shop IDs', () => {
@@ -47,7 +49,8 @@ describe('shopping-list.json', () => {
 
 describe('weekly shopping list', () => {
   const dish: MealOption = {
-    id: 'test', title: 'Prueba',
+    id: 'test',
+    title: 'Prueba',
     description: 'Kéfir ({kefir}), avena ({avena}) y aguacate ({aguacate}).',
     ingredients: { kefir: 250, avena: { min: 40, max: 50 }, aguacate: 0.5 },
   };
@@ -59,23 +62,34 @@ describe('weekly shopping list', () => {
     expect(stores.find(({ id }) => id === 'supermercado')?.products).toEqual([
       { id: 'kefir', name: 'Kéfir', quantity: '750 g (6 uds. de 125 g; comprar 2 packs de 4)' },
     ]);
-    expect(stores.find(({ id }) => id === 'fruteria')?.products).toEqual(expect.arrayContaining([
-      { id: 'avena', name: 'Avena', quantity: '120-150 g' },
-      { id: 'aguacate', name: 'Aguacate', quantity: '1½ uds. (comprar 2)' },
-    ]));
+    expect(stores.find(({ id }) => id === 'fruteria')?.products).toEqual(
+      expect.arrayContaining([
+        { id: 'avena', name: 'Avena', quantity: '120-150 g' },
+        { id: 'aguacate', name: 'Aguacate', quantity: '1½ uds. (comprar 2)' },
+      ]),
+    );
     expect(stores.find(({ id }) => id === 'pescaderia')?.products).toEqual([]);
   });
 
   it('recomputes products and totals when a scheduled meal changes', () => {
-    const day = { breakfast: 'skyr-avena', lunch: 'salmon-arroz', afternoon: 'kefir-pera', dinner: 'crema-pollo' };
-    const products = (breakfast: string) => buildShoppingList(STORES, scheduledMeals([day, { ...day, breakfast }]))
-      .flatMap((store) => store.products);
+    const day = {
+      breakfast: 'skyr-avena',
+      lunch: 'salmon-arroz',
+      afternoon: 'kefir-pera',
+      dinner: 'crema-pollo',
+    };
+    const products = (breakfast: string) =>
+      buildShoppingList(STORES, scheduledMeals([day, { ...day, breakfast }])).flatMap(
+        (store) => store.products,
+      );
     expect(products('skyr-avena').some(({ id }) => id === 'aguacate')).toBe(false);
     const changed = products('pan-aguacate');
     expect(changed.find(({ id }) => id === 'aguacate')?.quantity).toBe('½ ud. (comprar 1)');
     expect(changed.find(({ id }) => id === 'avena')?.quantity).toBe('40-50 g');
     expect(changed.find(({ id }) => id === 'pan-integral')?.quantity).toBe('6 tostadas');
-    expect(changed.find(({ id }) => id === 'arroz-integral')?.quantity).toBe('2 vasitos de microondas de 125 g');
+    expect(changed.find(({ id }) => id === 'arroz-integral')?.quantity).toBe(
+      '2 vasitos de microondas de 125 g',
+    );
   });
 
   it('rejects broken references and invalid amounts', () => {
@@ -84,8 +98,9 @@ describe('weekly shopping list', () => {
     expect(() => describeMeal(missing)).toThrow('missing');
     expect(() => describeMeal({ ...dish, description: '{avena}' })).toThrow('placeholders');
     expect(() => describeMeal({ ...dish, description: '{avena} {avena}' })).toThrow('repeated');
-    expect(() => describeMeal({ ...dish, ingredients: { ...dish.ingredients, avena: { min: 20, max: 10 } } }))
-      .toThrow('invalid amount');
+    expect(() =>
+      describeMeal({ ...dish, ingredients: { ...dish.ingredients, avena: { min: 20, max: 10 } } }),
+    ).toThrow('invalid amount');
     expect(() => buildShoppingList([], [dish])).toThrow('missing store');
   });
 });

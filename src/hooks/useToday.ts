@@ -11,7 +11,7 @@ export function useToday() {
       window.clearTimeout(timer);
       const now = new Date();
       const day = startOfDay(now);
-      setToday((current) => current.getTime() === day.getTime() ? current : day);
+      setToday((current) => (current.getTime() === day.getTime() ? current : day));
       // Local midnight can be 23 or 25 hours away on daylight-saving changes.
       timer = window.setTimeout(refresh, addDays(day, 1).getTime() - now.getTime());
     }

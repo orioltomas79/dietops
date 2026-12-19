@@ -1,8 +1,17 @@
 import catalog from '../../../data/meal-options/ingredients.json';
 import storeIds from '../../../data/store-id.schema.json';
-import type { Ingredient, IngredientUnit, MealAmount, MealOption, Packaging } from '../../data.generated';
+import type {
+  Ingredient,
+  IngredientUnit,
+  MealAmount,
+  MealOption,
+  Packaging,
+} from '../../data.generated';
 
-export type RecipeIngredient = Pick<Ingredient, 'id' | 'name' | 'unit' | 'storeId' | 'portion' | 'packaging'>;
+export type RecipeIngredient = Pick<
+  Ingredient,
+  'id' | 'name' | 'unit' | 'storeId' | 'portion' | 'packaging'
+>;
 
 const units = {
   g: ['g', 'g'],
@@ -32,12 +41,17 @@ export function indexIngredients(items: readonly IngredientInput[]) {
 
 function isRecipeIngredient(item: IngredientInput): item is RecipeIngredient {
   const { unit, storeId, portion, packaging } = item;
-  return Object.hasOwn(units, unit) && storeIds.enum.includes(storeId) &&
+  return (
+    Object.hasOwn(units, unit) &&
+    storeIds.enum.includes(storeId) &&
     (unit !== 'vasito' || typeof portion?.grams === 'number') &&
-    (!packaging || (unit === 'g' && ['unidad', 'porción', 'pote'].includes(packaging.kind)));
+    (!packaging || (unit === 'g' && ['unidad', 'porción', 'pote'].includes(packaging.kind)))
+  );
 }
 
-export const ingredients: ReadonlyMap<string, RecipeIngredient> = indexIngredients(catalog.ingredients);
+export const ingredients: ReadonlyMap<string, RecipeIngredient> = indexIngredients(
+  catalog.ingredients,
+);
 
 export function bounds(amount: MealAmount) {
   return typeof amount === 'number' ? { min: amount, max: amount } : amount;

@@ -7,12 +7,7 @@
     "weightKg": 74
   },
   "goals": {
-    "primary": [
-      "Longevidad",
-      "Energía",
-      "Rendimiento",
-      "Marcadores de salud"
-    ]
+    "primary": ["Longevidad", "Energía", "Rendimiento", "Marcadores de salud"]
   },
   "activity": {
     "workday": "Trabajo de escritorio, mayormente sentado (<5.000 pasos/día)",

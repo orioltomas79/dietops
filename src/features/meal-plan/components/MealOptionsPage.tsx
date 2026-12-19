@@ -9,9 +9,7 @@ type MealFilter = MealType | 'all';
 
 export function MealOptionsPage() {
   const groups = getMealOptionGroups();
-  const [selectedFilter, setSelectedFilter] = useState<MealFilter>(
-    () => groups[0]?.type ?? 'all',
-  );
+  const [selectedFilter, setSelectedFilter] = useState<MealFilter>(() => groups[0]?.type ?? 'all');
   const totalCount = groups.reduce((sum, group) => sum + group.options.length, 0);
   const visibleGroups =
     selectedFilter === 'all' ? groups : groups.filter((group) => group.type === selectedFilter);

@@ -45,10 +45,7 @@ export function StoreCard({
         </span>
         <span className={styles.count}>
           <strong>{pendingInStore}</strong>
-          <span className={styles.countWide}>
-            {' '}
-            por comprar · {store.products.length} productos
-          </span>
+          <span className={styles.countWide}> por comprar · {store.products.length} productos</span>
           <span className={styles.countCompact}> comprar</span>
         </span>
         <ChevronIcon direction={isExpanded ? 'down' : 'right'} className={styles.chevron} />

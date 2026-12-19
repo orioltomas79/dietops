@@ -9,10 +9,17 @@ type StoredShoppingList = {
   productIds: string[];
 };
 
-const availableProductIds = new Set(STORES.flatMap((store) => store.products.map((product) => product.id)));
+const availableProductIds = new Set(
+  STORES.flatMap((store) => store.products.map((product) => product.id)),
+);
 
 function decodeShoppingList(value: unknown): StoredShoppingList | undefined {
-  if (typeof value !== 'object' || value === null || !('revision' in value) || !('productIds' in value)) {
+  if (
+    typeof value !== 'object' ||
+    value === null ||
+    !('revision' in value) ||
+    !('productIds' in value)
+  ) {
     return undefined;
   }
   const { revision, productIds } = value;

@@ -19,7 +19,8 @@ const types = await compile(
   'DataSchemas',
   {
     cwd: 'data',
-    bannerComment: '// Generated from JSON schemas under data/ by npm run generate:types. Do not edit.',
+    bannerComment:
+      '// Generated from JSON schemas under data/ by npm run generate:types. Do not edit.',
     ignoreMinAndMaxItems: true, // Ajv checks array lengths.
     style: { singleQuote: true, printWidth: 100 },
   },

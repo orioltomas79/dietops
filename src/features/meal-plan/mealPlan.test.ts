@@ -7,17 +7,18 @@ import { getMealImage, getMealOptionGroups, getMealsForDate, getWeekday } from '
 describe('getMealOptionGroups', () => {
   it('lists every breakfast once in catalog order even when all days select the same dish', () => {
     const scheduled = breakfast.options[0];
-    const days = Object.fromEntries(Object.entries(diet.days).map(([day, meals]) => [
-      day, { ...meals, breakfast: scheduled.id },
-    ]));
+    const days = Object.fromEntries(
+      Object.entries(diet.days).map(([day, meals]) => [day, { ...meals, breakfast: scheduled.id }]),
+    );
     const original = diet.days;
     try {
       Object.assign(diet, { days });
       expect(getMealOptionGroups()[0].options.map(({ id }) => id)).toEqual(
         breakfast.options.map(({ id }) => id),
       );
-      expect(getMealsForDate(new Date(2025, 0, 7)).find(({ type }) => type === 'breakfast')?.title)
-        .toBe(scheduled.title);
+      expect(
+        getMealsForDate(new Date(2025, 0, 7)).find(({ type }) => type === 'breakfast')?.title,
+      ).toBe(scheduled.title);
     } finally {
       diet.days = original;
     }
@@ -50,19 +51,27 @@ describe('getMealsForDate', () => {
   });
 
   it.each([
-    ['lunes', 6], ['martes', 7], ['viernes', 10], ['domingo', 5],
+    ['lunes', 6],
+    ['martes', 7],
+    ['viernes', 10],
+    ['domingo', 5],
   ] as const)('shows the breakfast assigned to %s, including shared recipes', (weekday, date) => {
     const id = diet.days[weekday].breakfast;
     const option = breakfast.options.find((option) => option.id === id)!;
     const meals = getMealsForDate(new Date(2025, 0, date));
     expect(meals.find((meal) => meal.type === 'breakfast')).toMatchObject({
-      title: option.title, description: describeMeal(option),
+      title: option.title,
+      description: describeMeal(option),
     });
   });
 
   it('gives the same local image to different days sharing an option', () => {
-    const mondayBreakfast = getMealsForDate(new Date(2025, 0, 6)).find((meal) => meal.type === 'breakfast')!;
-    const fridayBreakfast = getMealsForDate(new Date(2025, 0, 10)).find((meal) => meal.type === 'breakfast')!;
+    const mondayBreakfast = getMealsForDate(new Date(2025, 0, 6)).find(
+      (meal) => meal.type === 'breakfast',
+    )!;
+    const fridayBreakfast = getMealsForDate(new Date(2025, 0, 10)).find(
+      (meal) => meal.type === 'breakfast',
+    )!;
 
     expect(diet.days.lunes.breakfast).toBe(diet.days.viernes.breakfast);
     expect(mondayBreakfast.image).toBe(fridayBreakfast.image);

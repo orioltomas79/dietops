@@ -6,14 +6,15 @@ Dietops is a React and TypeScript app built with Vite. Start at `src/main.tsx` a
 
 ## Development Commands
 
-Use Node.js 22 to match the GitHub Pages workflow. Run these commands from the repository root.
+Use Node.js from `.nvmrc`. Run commands at the repository root.
 
 - `npm ci` installs dependencies from the lockfile.
 - `npm run dev` starts the Vite development server.
+- `npm run format` applies Oxfmt. `npm run format:check` reports differences.
 - `npm run lint` checks TypeScript and React code with Oxlint.
 - `npm test` runs Vitest once. Use `npm run test:watch` during development.
 - `npm run generate:types` refreshes `src/data.generated.ts` after schema changes. Commit the generated file with the schemas.
-- `npm run build` checks generated types, type-checks the project and builds `dist/`. Use `npm run preview` to serve that build locally.
+- `npm run build` checks generated types and TypeScript, then builds `dist/`. Serve it with `npm run preview`.
 
 ## Coding Style and Naming
 
@@ -29,7 +30,7 @@ The weekly plan determines shopping totals. `data/shopping-list/shopping-list.js
 
 ## Testing
 
-Place `*.test.ts` and `*.test.tsx` beside the code they cover. Shared setup lives in `src/test/`. Use React Testing Library with jsdom for interactions and Ajv for JSON schema checks. Run `npm test -- diet.test.ts` to check meal schemas, references, and images. No coverage threshold is configured.
+Place `*.test.ts` and `*.test.tsx` beside the code they cover. Shared setup lives in `src/test/`. Use React Testing Library with jsdom for interactions and Ajv for JSON schema checks. Run `npm test -- diet.test.ts` to check meals or `npm run test:coverage` for the full suite and `coverage/index.html`.
 
 ## Commits and Pull Requests
 

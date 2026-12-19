@@ -18,7 +18,7 @@ export function useStoreAccordion(storeIds: readonly StoreId[]) {
 
   function toggleStore(storeId: StoreId) {
     if (isCompact) {
-      setCompact((current) => current === storeId ? null : storeId);
+      setCompact((current) => (current === storeId ? null : storeId));
       return;
     }
 

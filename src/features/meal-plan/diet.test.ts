@@ -13,10 +13,7 @@ const validate = dataSchema.compile<Diet>(dietSchema);
 const validateOptions = dataSchema.compile<MealCatalog>(optionsSchema);
 type CatalogIds = Record<MealType, { options: Pick<MealOption, 'id'>[] }>;
 
-function checkImages(
-  files: CatalogIds,
-  images: Readonly<Record<string, string>>,
-): string[] {
+function checkImages(files: CatalogIds, images: Readonly<Record<string, string>>): string[] {
   const errors: string[] = [];
   for (const [slot, catalog] of Object.entries(files)) {
     for (const { id } of catalog.options) {
@@ -28,10 +25,7 @@ function checkImages(
   return errors;
 }
 
-function checkLinks(
-  days: Record<string, Day>,
-  files: CatalogIds,
-): string[] {
+function checkLinks(days: Record<string, Day>, files: CatalogIds): string[] {
   const errors: string[] = [];
   for (const [slot, catalog] of Object.entries(files)) {
     if (!isMealType(slot)) throw new Error(`Unknown meal type "${slot}"`);
@@ -64,10 +58,13 @@ describe('diet.json', () => {
     expect(validate({ ...diet, days })).toBe(false);
   });
 
-  it.each([{ title: 'Pan', description: 'Pan integral.' }, '   '])('rejects an inline dish or blank selection', (breakfast) => {
-    const days = { ...diet.days, lunes: { ...diet.days.lunes, breakfast } };
-    expect(validate({ ...diet, days })).toBe(false);
-  });
+  it.each([{ title: 'Pan', description: 'Pan integral.' }, '   '])(
+    'rejects an inline dish or blank selection',
+    (breakfast) => {
+      const days = { ...diet.days, lunes: { ...diet.days.lunes, breakfast } };
+      expect(validate({ ...diet, days })).toBe(false);
+    },
+  );
 
   it('rejects a day without one of its meals', () => {
     const broken = cloneDiet();
@@ -77,7 +74,12 @@ describe('diet.json', () => {
   });
 
   describe('slot option schema', () => {
-    const dish = { id: 'pan', title: 'Pan', description: 'Pan integral ({pan-integral}).', ingredients: { 'pan-integral': 2 } };
+    const dish = {
+      id: 'pan',
+      title: 'Pan',
+      description: 'Pan integral ({pan-integral}).',
+      ingredients: { 'pan-integral': 2 },
+    };
 
     it('resolves ingredients and quantities for every option, including unscheduled meals', () => {
       for (const { options } of Object.values(catalogs)) {
@@ -86,7 +88,8 @@ describe('diet.json', () => {
     });
 
     it.each([{}, { pan: 0 }, { pan: -1 }, { pan: '1' }, { pan: { min: 2 } }, { '': 1 }])(
-      'rejects invalid ingredient amounts or IDs %#', (ingredients) => {
+      'rejects invalid ingredient amounts or IDs %#',
+      (ingredients) => {
         expect(validateOptions({ options: [{ ...dish, ingredients }] })).toBe(false);
       },
     );
@@ -102,7 +105,9 @@ describe('diet.json', () => {
     });
 
     describe('schedule references', () => {
-      const days = { lunes: { breakfast: 'pan', lunch: 'arroz', afternoon: 'pan', dinner: 'pollo' } };
+      const days = {
+        lunes: { breakfast: 'pan', lunch: 'arroz', afternoon: 'pan', dinner: 'pollo' },
+      };
       const files = {
         breakfast: { options: [{ id: 'pan' }, { id: 'avena' }] },
         lunch: { options: [{ id: 'arroz' }] },
@@ -118,14 +123,19 @@ describe('diet.json', () => {
         expect(checkLinks(days, files)).toEqual([]);
       });
 
-      it.each(['eliminado', 'arroz'])('reports missing breakfast ID %s even if another slot has it', (id) => {
-        expect(checkLinks({ lunes: { ...days.lunes, breakfast: id } }, files))
-          .toEqual([`lunes.breakfast: unknown option "${id}"`]);
-      });
+      it.each(['eliminado', 'arroz'])(
+        'reports missing breakfast ID %s even if another slot has it',
+        (id) => {
+          expect(checkLinks({ lunes: { ...days.lunes, breakfast: id } }, files)).toEqual([
+            `lunes.breakfast: unknown option "${id}"`,
+          ]);
+        },
+      );
 
       it('identifies duplicate IDs within a single slot', () => {
-        expect(checkLinks(days, { ...files, dinner: { options: [{ id: 'pollo' }, { id: 'pollo' }] } }))
-          .toEqual(['dinner: duplicate option "pollo"']);
+        expect(
+          checkLinks(days, { ...files, dinner: { options: [{ id: 'pollo' }, { id: 'pollo' }] } }),
+        ).toEqual(['dinner: duplicate option "pollo"']);
       });
     });
 
@@ -149,12 +159,18 @@ describe('diet.json', () => {
 
       it('reports a missing option image with its slot and option ID', () => {
         expect(
-          checkImages({ ...files, breakfast: { options: [{ id: 'pan' }, { id: 'tostada-aguacate' }] } }, images),
+          checkImages(
+            { ...files, breakfast: { options: [{ id: 'pan' }, { id: 'tostada-aguacate' }] } },
+            images,
+          ),
         ).toEqual(['breakfast: missing image "tostada-aguacate.svg"']);
       });
 
       it('requires separate images when two slots share an option ID', () => {
-        const { '../../../data/meal-options/images/afternoon/pan.svg': _removed, ...partialImages } = images;
+        const {
+          '../../../data/meal-options/images/afternoon/pan.svg': _removed,
+          ...partialImages
+        } = images;
 
         expect(checkImages(files, partialImages)).toEqual(['afternoon: missing image "pan.svg"']);
       });

@@ -18,8 +18,10 @@ it.each(Object.values(routes))('checks accessibility on %s', async (route) => {
     rules: { 'color-contrast': { enabled: false } },
   });
 
-  expect(violations.map(({ id, nodes }) => ({
-    id,
-    elements: nodes.map(({ target }) => target),
-  }))).toEqual([]);
+  expect(
+    violations.map(({ id, nodes }) => ({
+      id,
+      elements: nodes.map(({ target }) => target),
+    })),
+  ).toEqual([]);
 });
