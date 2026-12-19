@@ -1,11 +1,18 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { getMealsForDate } from './features/meal-plan/mealPlan';
 import { SHOPPING_LIST_REVISION, STORES } from './features/shopping-list/data/stores';
 import { SHOPPING_LIST_STORAGE_KEY } from './features/shopping-list/hooks/useShoppingList';
+import type { Product } from './features/shopping-list/types';
 import { mockMatchMedia } from './test/mockMatchMedia';
+
+const products = STORES.flatMap((store) => store.products);
+
+function productButton({ name, quantity }: Product, pressed: boolean) {
+  return screen.getByRole('button', { name: `Comprar ${name}, ${quantity}`, pressed });
+}
 
 beforeEach(() => {
   // Monday 6 January 2025 = first plan of the weekly rotation.
@@ -22,6 +29,43 @@ describe('daily plan', () => {
     const titles = screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
     expect(titles).toEqual(getMealsForDate(new Date(2025, 0, day)).map((meal) => meal.title));
   }
+
+  it('updates the plan at local midnight and schedules the following day', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2025, 0, 6, 23, 59, 59));
+    render(<App />);
+
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByText('7 de enero de 2025')).toBeInTheDocument();
+    expect(screen.getByText('Hoy')).toBeInTheDocument();
+    expectMealsForDay(7);
+
+    act(() => vi.advanceTimersByTime(24 * 60 * 60 * 1000));
+    expect(screen.getByText('8 de enero de 2025')).toBeInTheDocument();
+  });
+
+  it('catches up when a suspended tab becomes visible', () => {
+    render(<App />);
+    vi.setSystemTime(new Date(2025, 0, 9, 8));
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    expect(screen.getByText('9 de enero de 2025')).toBeInTheDocument();
+    expectMealsForDay(9);
+  });
+
+  it('updates the Hoy badge without moving a manually selected date', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Ir al día siguiente' }));
+
+    vi.setSystemTime(new Date(2025, 0, 7, 8));
+    act(() => { window.dispatchEvent(new Event('focus')); });
+    expect(screen.getByText('Hoy')).toBeInTheDocument();
+
+    vi.setSystemTime(new Date(2025, 0, 8, 8));
+    act(() => { window.dispatchEvent(new Event('focus')); });
+    expect(screen.getByText('7 de enero de 2025')).toBeInTheDocument();
+    expect(screen.queryByText('Hoy')).not.toBeInTheDocument();
+  });
 
   it('shows today and moves between days', async () => {
     const user = userEvent.setup();
@@ -57,15 +101,15 @@ describe('navigation', () => {
     expect(window.location.hash).toBe('#/compra');
     expect(screen.getByRole('link', { name: /Lista de compra/ })).toHaveAttribute('aria-current', 'page');
 
-    const product = STORES[0].products[0];
-    await user.click(screen.getByRole('button', { name: `${product.name}: ya lo tengo` }));
+    const [product] = products;
+    await user.click(productButton(product, false));
     await user.click(screen.getByRole('link', { name: 'Opciones de comidas' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Opciones de comidas' })).toBeInTheDocument();
     expect(window.location.hash).toBe('#/opciones');
     expect(screen.getByRole('link', { current: 'page' })).toHaveAccessibleName('Opciones de comidas');
     await user.click(screen.getByRole('link', { name: /Lista de compra.*1 por comprar/ }));
-    expect(await screen.findByRole('button', { name: `${product.name}: marcado para comprar` }))
-      .toHaveAttribute('aria-pressed', 'true');
+    await screen.findByRole('heading', { level: 1, name: 'Lista de la compra' });
+    expect(productButton(product, true)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: 'Plan diario' }));
 
@@ -87,7 +131,6 @@ describe('navigation', () => {
 });
 
 describe('shopping list', () => {
-  const products = STORES.flatMap((store) => store.products);
   const [first, second] = products;
 
   it('marks products to buy, updates the counters and saves them', async () => {
@@ -95,17 +138,17 @@ describe('shopping list', () => {
     window.location.hash = '#/compra';
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: `${first.name}: ya lo tengo` }));
-    await user.click(screen.getByRole('button', { name: `${second.name}: ya lo tengo` }));
+    await user.click(productButton(first, false));
+    await user.click(productButton(second, false));
 
-    expect(screen.getByRole('button', { name: `${first.name}: marcado para comprar` })).toHaveAttribute('aria-pressed', 'true');
+    expect(productButton(first, true)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Lista de compra.*2 por comprar/ })).toBeInTheDocument();
     expect(JSON.parse(window.localStorage.getItem(SHOPPING_LIST_STORAGE_KEY)!)).toEqual({
       revision: SHOPPING_LIST_REVISION,
       productIds: [first.id, second.id],
     });
 
-    await user.click(screen.getByRole('button', { name: `${first.name}: marcado para comprar` }));
+    await user.click(productButton(first, true));
 
     expect(JSON.parse(window.localStorage.getItem(SHOPPING_LIST_STORAGE_KEY)!)).toEqual({
       revision: SHOPPING_LIST_REVISION,
@@ -121,11 +164,11 @@ describe('shopping list', () => {
     window.location.hash = '#/compra';
     const { unmount } = render(<App />);
 
-    expect(screen.getByRole('button', { name: `${first.name}: marcado para comprar` })).toBeInTheDocument();
+    expect(productButton(first, true)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Lista de compra.*1 por comprar/ })).toBeInTheDocument();
     unmount();
     render(<App />);
-    expect(screen.getByRole('button', { name: `${first.name}: marcado para comprar` })).toBeInTheDocument();
+    expect(productButton(first, true)).toBeInTheDocument();
   });
 
   it.each([
@@ -139,7 +182,7 @@ describe('shopping list', () => {
     window.location.hash = '#/compra';
     render(<App />);
 
-    expect(screen.getByRole('button', { name: `${first.name}: ya lo tengo` })).toBeInTheDocument();
+    expect(productButton(first, false)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Lista de compra' })).toBeInTheDocument();
     expect(screen.getByText(`de ${products.length}`, { exact: false }).parentElement).toHaveTextContent('0');
     expect(JSON.parse(window.localStorage.getItem(SHOPPING_LIST_STORAGE_KEY)!)).toEqual({
@@ -148,33 +191,54 @@ describe('shopping list', () => {
     });
   });
 
+  function storeHeader(index: number) {
+    const store = screen.getByRole('region', { name: STORES[index].name });
+    return within(store).getAllByRole('button')[0];
+  }
+
   it('on compact screens starts closed and keeps only one store open', async () => {
     mockMatchMedia(true);
     const user = userEvent.setup();
     window.location.hash = '#/compra';
     render(<App />);
 
-    const storeHeader = (name: string) =>
-      within(screen.getByRole('region', { name })).getAllByRole('button')[0];
+    expect(storeHeader(0)).toHaveAttribute('aria-expanded', 'false');
+    expect(storeHeader(1)).toHaveAttribute('aria-expanded', 'false');
 
-    expect(storeHeader('Sorli')).toHaveAttribute('aria-expanded', 'false');
-    expect(storeHeader('Origo')).toHaveAttribute('aria-expanded', 'false');
+    await user.click(storeHeader(0));
+    expect(storeHeader(0)).toHaveAttribute('aria-expanded', 'true');
 
-    await user.click(storeHeader('Sorli'));
-    expect(storeHeader('Sorli')).toHaveAttribute('aria-expanded', 'true');
-
-    await user.click(storeHeader('Origo'));
-    expect(storeHeader('Origo')).toHaveAttribute('aria-expanded', 'true');
-    expect(storeHeader('Sorli')).toHaveAttribute('aria-expanded', 'false');
+    await user.click(storeHeader(1));
+    expect(storeHeader(1)).toHaveAttribute('aria-expanded', 'true');
+    expect(storeHeader(0)).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('on wide screens starts with every store open', () => {
     window.location.hash = '#/compra';
     render(<App />);
 
-    for (const name of ['Sorli', 'Origo', 'Clos Codina', 'Consum', 'Condis y La Sirena']) {
+    for (const { name } of STORES) {
       const store = screen.getByRole('region', { name });
       expect(within(store).getAllByRole('button')[0]).toHaveAttribute('aria-expanded', 'true');
     }
+  });
+
+  it('keeps independent store selections when crossing the compact breakpoint', async () => {
+    const setCompact = mockMatchMedia(false);
+    const user = userEvent.setup();
+    window.location.hash = '#/compra';
+    render(<App />);
+
+    await user.click(storeHeader(0));
+    act(() => setCompact(true));
+    expect(screen.queryAllByRole('button', { expanded: true })).toHaveLength(0);
+    await user.click(storeHeader(0));
+
+    act(() => setCompact(false));
+    expect(storeHeader(0)).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getAllByRole('button', { expanded: true })).toHaveLength(STORES.length - 1);
+
+    act(() => setCompact(true));
+    expect(screen.getAllByRole('button', { expanded: true })).toEqual([storeHeader(0)]);
   });
 });

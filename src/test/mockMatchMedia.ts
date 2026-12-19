@@ -1,15 +1,14 @@
 import { vi } from 'vitest';
 
-/** jsdom has no `window.matchMedia`; stub it so every query returns `matches`. */
+/** Stub jsdom's missing matchMedia and allow tests to cross a breakpoint. */
 export function mockMatchMedia(matches: boolean) {
-  vi.stubGlobal('matchMedia', (query: string) => ({
+  const media = Object.assign(new EventTarget(), {
     matches,
-    media: query,
-    onchange: null,
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    addListener: () => {},
-    removeListener: () => {},
-    dispatchEvent: () => false,
-  }));
+  });
+  vi.stubGlobal('matchMedia', () => media);
+
+  return (next: boolean) => {
+    media.matches = next;
+    media.dispatchEvent(new Event('change'));
+  };
 }

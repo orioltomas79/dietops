@@ -6,14 +6,15 @@ import { MealOptionsPage } from './features/meal-plan/components/MealOptionsPage
 import { MealPlanPage } from './features/meal-plan/components/MealPlanPage';
 import { ShoppingListPage } from './features/shopping-list/components/ShoppingListPage';
 import { useShoppingList } from './features/shopping-list/hooks/useShoppingList';
-import { startOfDay } from './lib/date';
+import { useToday } from './hooks/useToday';
+import { isSameDay } from './lib/date';
 import { useRoute } from './routes';
 
 export default function App() {
   const route = useRoute();
-  const [today] = useState(() => startOfDay(new Date()));
-  // Kept here (not in MealPlanPage) so the chosen day survives a switch to the shopping list.
-  const [selectedDate, setSelectedDate] = useState(today);
+  const today = useToday();
+  // Follow today until the user picks a different day, even across route changes.
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const shoppingList = useShoppingList();
 
   return (
@@ -21,7 +22,11 @@ export default function App() {
       <Header activeRoute={route} pendingProducts={shoppingList.toBuy.size} />
 
       {route === 'plan' && (
-        <MealPlanPage date={selectedDate} today={today} onDateChange={setSelectedDate} />
+        <MealPlanPage
+          date={selectedDate ?? today}
+          today={today}
+          onDateChange={(date) => setSelectedDate(isSameDay(date, today) ? null : date)}
+        />
       )}
       {route === 'shopping' && <ShoppingListPage {...shoppingList} />}
       {route === 'options' && <MealOptionsPage />}

@@ -15,7 +15,7 @@ export function ProductRow({ product, toBuy, onToggle }: ProductRowProps) {
       type="button"
       onClick={() => onToggle(product.id)}
       aria-pressed={toBuy}
-      aria-label={`${product.name}: ${toBuy ? 'marcado para comprar' : 'ya lo tengo'}`}
+      aria-label={`Comprar ${product.name}, ${product.quantity}`}
     >
       <span className={styles.check}>{toBuy && <CheckIcon size={16} strokeWidth={2.4} />}</span>
       <span className={styles.main}>

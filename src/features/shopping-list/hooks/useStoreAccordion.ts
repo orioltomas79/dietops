@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import type { StoreId } from '../types';
 
@@ -12,24 +12,24 @@ export const COMPACT_LAYOUT_QUERY = '(max-width: 800px)';
  */
 export function useStoreAccordion(storeIds: readonly StoreId[]) {
   const isCompact = useMediaQuery(COMPACT_LAYOUT_QUERY);
-  const [expanded, setExpanded] = useState<ReadonlySet<StoreId>>(
-    () => new Set(isCompact ? [] : storeIds),
-  );
+  // Keep each layout's selection when resizing or rotating the screen.
+  const [wide, setWide] = useState(() => new Set(storeIds));
+  const [compact, setCompact] = useState<StoreId | null>(null);
 
-  const toggleStore = useCallback(
-    (storeId: StoreId) => {
-      setExpanded((current) => {
-        const isOpen = current.has(storeId);
-        if (isCompact) return new Set(isOpen ? [] : [storeId]);
+  function toggleStore(storeId: StoreId) {
+    if (isCompact) {
+      setCompact((current) => current === storeId ? null : storeId);
+      return;
+    }
 
-        const next = new Set(current);
-        if (isOpen) next.delete(storeId);
-        else next.add(storeId);
-        return next;
-      });
-    },
-    [isCompact],
-  );
+    setWide((current) => {
+      const next = new Set(current);
+      if (next.has(storeId)) next.delete(storeId);
+      else next.add(storeId);
+      return next;
+    });
+  }
 
+  const expanded = isCompact ? new Set(compact ? [compact] : []) : wide;
   return { expanded, toggleStore };
 }
