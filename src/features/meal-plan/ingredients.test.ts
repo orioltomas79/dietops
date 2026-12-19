@@ -1,29 +1,12 @@
-import Ajv from 'ajv';
 import { describe, expect, it } from 'vitest';
 import ingredients from '../../../data/meal-options/ingredients.json';
 import ingredientsSchema from '../../../data/meal-options/ingredients.schema.json';
+import type { IngredientData, Portion, SubIngredient } from '../../data.generated';
+import { dataSchema } from '../../test/dataSchema';
 
-type RangeOrNumber = number | { min: number; max: number };
+const validateSchema = dataSchema.compile<IngredientData>(ingredientsSchema);
 
-type SubIngredient = {
-  name: string;
-  percentage?: RangeOrNumber;
-  subIngredients?: SubIngredient[];
-};
-
-type IngredientData = {
-  ingredients: {
-    name: string;
-    storeId: string;
-    portion?: { label: string; grams: RangeOrNumber };
-    subIngredients?: SubIngredient[];
-    composition?: { name: string; unit: string; amount: RangeOrNumber }[];
-  }[];
-};
-
-const validateSchema = new Ajv({ allErrors: true }).compile<IngredientData>(ingredientsSchema);
-
-function isOrderedRange(value: RangeOrNumber | undefined): boolean {
+function isOrderedRange(value: Portion['grams'] | undefined): boolean {
   return value === undefined || typeof value === 'number' || value.min <= value.max;
 }
 
@@ -53,7 +36,7 @@ describe('ingredients.json', () => {
     expect(
       valid,
       validateSchema.errors
-        ? new Ajv().errorsText(validateSchema.errors)
+        ? dataSchema.errorsText(validateSchema.errors)
         : 'A composition or subIngredient range has min greater than max',
     ).toBe(true);
   });

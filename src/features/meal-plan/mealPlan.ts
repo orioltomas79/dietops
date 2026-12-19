@@ -1,13 +1,12 @@
-import dietJson from '../../../data/diet.json';
-import afternoon from '../../../data/meal-options/meals/afternoon.json';
-import breakfast from '../../../data/meal-options/meals/breakfast.json';
-import dinner from '../../../data/meal-options/meals/dinner.json';
-import lunch from '../../../data/meal-options/meals/lunch.json';
-import type { Diet, Meal, MealType, Weekday } from './types';
+import diet from '../../../data/diet.json';
+import type { MealSlot } from '../../data.generated';
+import { catalogs, isMealType } from './catalogs';
+import type { Meal, MealType, Weekday } from './types';
 
-// Shape is guaranteed by the schema test in diet.test.ts.
-const diet = dietJson as Diet;
-const catalogs = { breakfast, lunch, afternoon, dinner };
+const slots: readonly MealSlot[] = diet.slots.map(({ type, ...slot }) => {
+  if (!isMealType(type)) throw new Error(`Unknown meal type "${type}"`);
+  return { type, ...slot };
+});
 
 export const MEAL_OPTION_IMAGES: Readonly<Record<string, string>> = import.meta.glob(
   '../../../data/meal-options/images/*/*.svg',
@@ -36,8 +35,8 @@ export function getWeekday(date: Date): Weekday {
 }
 
 export function getMealOptionGroups() {
-  return (['breakfast', 'lunch', 'afternoon', 'dinner'] as const).map((type) => {
-    const slot = diet.slots.find((item) => item.type === type)!;
+  return slots.map((slot) => {
+    const { type } = slot;
     return {
       ...slot,
       options: catalogs[type].options.map((dish) => ({
@@ -50,11 +49,10 @@ export function getMealOptionGroups() {
 }
 
 export function getMealsForDate(date: Date): Meal[] {
-  const weekdayIndex = getWeekdayIndex(date);
-  const weekday = WEEKDAYS[weekdayIndex];
+  const weekday = getWeekday(date);
   const day = diet.days[weekday];
 
-  return diet.slots.map((slot) => {
+  return slots.map((slot) => {
     const id = day[slot.type];
     const dish = catalogs[slot.type].options.find((option) => option.id === id);
     if (!dish) throw new Error(`${weekday}.${slot.type}: unknown option "${id}"`);

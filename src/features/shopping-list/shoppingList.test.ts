@@ -1,13 +1,11 @@
-import Ajv from 'ajv';
 import { describe, expect, it } from 'vitest';
-import shoppingList from './data/shopping-list.json';
-import shoppingListSchema from './data/shopping-list.schema.json';
+import shoppingList from '../../../data/shopping-list/shopping-list.json';
+import shoppingListSchema from '../../../data/shopping-list/shopping-list.schema.json';
+import storeIds from '../../../data/store-id.schema.json';
+import type { ShoppingListData } from '../../data.generated';
+import { dataSchema } from '../../test/dataSchema';
 
-type ShoppingListData = {
-  stores: { id: string; products: { id: string }[] }[];
-};
-
-const validateSchema = new Ajv({ allErrors: true }).compile<ShoppingListData>(shoppingListSchema);
+const validateSchema = dataSchema.compile<ShoppingListData>(shoppingListSchema);
 
 function validate(data: unknown): boolean {
   if (!validateSchema(data)) return false;
@@ -19,6 +17,10 @@ function validate(data: unknown): boolean {
 describe('shopping-list.json', () => {
   it('matches the schema and has unique IDs', () => {
     expect(validate(shoppingList)).toBe(true);
+  });
+
+  it('covers every store available to ingredients', () => {
+    expect(new Set(shoppingList.stores.map(({ id }) => id))).toEqual(new Set(storeIds.enum));
   });
 
   it('allows a shop with no products', () => {

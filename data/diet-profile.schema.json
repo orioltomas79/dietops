@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Mi Dieta - diet profile",
+  "title": "DietProfile",
   "description": "Personal nutrition profile used by AI agents as context when generating or modifying the diet.",
   "type": "object",
   "required": ["basics", "goals", "activity", "training", "schedule", "routine", "drinks"],

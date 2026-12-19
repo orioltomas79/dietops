@@ -12,7 +12,8 @@ Use Node.js 22 to match the GitHub Pages workflow. Run these commands from the r
 - `npm run dev` starts the Vite development server.
 - `npm run lint` checks TypeScript and React code with Oxlint.
 - `npm test` runs Vitest once. Use `npm run test:watch` during development.
-- `npm run build` type-checks the project and builds `dist/`. Use `npm run preview` to serve that build locally.
+- `npm run generate:types` refreshes `src/data.generated.ts` after schema changes. Commit the generated file with the schemas.
+- `npm run build` checks generated types, type-checks the project and builds `dist/`. Use `npm run preview` to serve that build locally.
 
 ## Coding Style and Naming
 
@@ -20,7 +21,9 @@ Use two-space indentation, single quotes, semicolons, and `import type` for type
 
 ## Data and Assets
 
-Add meals to `data/meal-options/meals/<slot>.json` with an ID unique within that slot. Provide a matching `data/meal-options/images/<slot>/<id>.svg`. Reference the ID in `data/diet.json` when scheduling the meal. Shopping list data and its schema live in `src/features/shopping-list/data/`. Keep product IDs unique across stores.
+Add meals to `data/meal-options/meals/<slot>.json` with an ID unique within that slot. Provide a matching `data/meal-options/images/<slot>/<id>.svg`. Reference the ID in `data/diet.json` when scheduling the meal.
+
+Shopping list data and its schema live in `data/shopping-list/`. Keep product IDs unique across stores. Ingredients and shopping lists share the store IDs in `data/store-id.schema.json`.
 
 ## Testing
 

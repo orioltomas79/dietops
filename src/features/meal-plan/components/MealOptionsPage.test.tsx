@@ -2,16 +2,12 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import diet from '../../../../data/diet.json';
-import afternoon from '../../../../data/meal-options/meals/afternoon.json';
-import breakfast from '../../../../data/meal-options/meals/breakfast.json';
-import dinner from '../../../../data/meal-options/meals/dinner.json';
-import lunch from '../../../../data/meal-options/meals/lunch.json';
+import { catalogs, isMealType } from '../catalogs';
 import { getMealImage } from '../mealPlan';
 import type { MealType } from '../types';
 import { MealOptionsPage } from './MealOptionsPage';
 
-const catalogs = { breakfast, lunch, afternoon, dinner };
-const slotOrder = ['breakfast', 'lunch', 'afternoon', 'dinner'] as const;
+const slotOrder = diet.slots.map(({ type }) => type).filter(isMealType);
 
 function expectSectionMatches(sectionEl: HTMLElement, type: MealType) {
   const section = within(sectionEl);

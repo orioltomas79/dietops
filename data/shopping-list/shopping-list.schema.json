@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Mi Dieta - shopping list",
+  "title": "ShoppingListData",
   "type": "object",
   "required": ["revision", "stores"],
   "additionalProperties": false,
@@ -12,19 +12,18 @@
       "minItems": 5,
       "maxItems": 5,
       "items": {
+        "title": "Store",
         "type": "object",
         "required": ["id", "name", "description", "products"],
         "additionalProperties": false,
         "properties": {
-          "id": {
-            "type": "string",
-            "enum": ["supermercado", "fruteria", "carniceria", "pescaderia", "panaderia"]
-          },
+          "id": { "$ref": "../store-id.schema.json" },
           "name": { "$ref": "#/definitions/text" },
           "description": { "$ref": "#/definitions/text" },
           "products": {
             "type": "array",
             "items": {
+              "title": "Product",
               "type": "object",
               "required": ["id", "name", "quantity"],
               "additionalProperties": false,

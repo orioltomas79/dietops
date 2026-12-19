@@ -1,9 +1,10 @@
-import Ajv from 'ajv';
 import { describe, expect, it } from 'vitest';
 import dietProfile from '../../../data/diet-profile.json';
 import dietProfileSchema from '../../../data/diet-profile.schema.json';
+import type { DietProfile } from '../../data.generated';
+import { dataSchema } from '../../test/dataSchema';
 
-const validate = new Ajv({ allErrors: true }).compile(dietProfileSchema);
+const validate = dataSchema.compile<DietProfile>(dietProfileSchema);
 
 const validBaseProfile = {
   basics: { age: 40, sex: 'male', heightCm: 180, weightKg: 75 },
@@ -25,11 +26,11 @@ const validBaseProfile = {
     hungerNotes: 'Hambre a las 19:00',
   },
   drinks: { habits: ['500 ml de agua'] },
-};
+} satisfies DietProfile;
 
 describe('diet-profile.json', () => {
   it('matches the diet profile schema', () => {
-    expect(validate(dietProfile), new Ajv().errorsText(validate.errors)).toBe(true);
+    expect(validate(dietProfile), dataSchema.errorsText(validate.errors)).toBe(true);
   });
 
   it.each([

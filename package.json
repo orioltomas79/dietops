@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "generate:types": "node scripts/data-types.mjs",
+    "build": "node scripts/data-types.mjs --check && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
@@ -26,6 +27,7 @@
     "ajv": "^8.20.0",
     "axe-core": "^4.14.1",
     "jsdom": "^31.0.0",
+    "json-schema-to-typescript": "^16.0.0",
     "oxlint": "^1.92.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",

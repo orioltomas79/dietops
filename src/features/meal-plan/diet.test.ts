@@ -1,27 +1,24 @@
-import Ajv from 'ajv';
 import { describe, expect, it } from 'vitest';
 import diet from '../../../data/diet.json';
 import dietSchema from '../../../data/diet.schema.json';
-import afternoon from '../../../data/meal-options/meals/afternoon.json';
-import breakfast from '../../../data/meal-options/meals/breakfast.json';
-import dinner from '../../../data/meal-options/meals/dinner.json';
-import lunch from '../../../data/meal-options/meals/lunch.json';
 import optionsSchema from '../../../data/meal-options/meal-options.schema.json';
+import type { Day, Diet, MealCatalog, MealOption } from '../../data.generated';
+import { dataSchema } from '../../test/dataSchema';
+import { catalogs, isMealType } from './catalogs';
 import { MEAL_OPTION_IMAGES } from './mealPlan';
 import type { MealType } from './types';
 
-const ajv = new Ajv({ allErrors: true });
-const validate = ajv.compile(dietSchema);
-const validateOptions = ajv.compile(optionsSchema);
-const catalogs = { breakfast, lunch, afternoon, dinner };
+const validate = dataSchema.compile<Diet>(dietSchema);
+const validateOptions = dataSchema.compile<MealCatalog>(optionsSchema);
+type CatalogIds = Record<MealType, { options: Pick<MealOption, 'id'>[] }>;
 
 function checkImages(
-  files: Record<MealType, { options: { id: string }[] }>,
+  files: CatalogIds,
   images: Readonly<Record<string, string>>,
 ): string[] {
   const errors: string[] = [];
-  for (const slot of Object.keys(files) as MealType[]) {
-    for (const { id } of files[slot].options) {
+  for (const [slot, catalog] of Object.entries(files)) {
+    for (const { id } of catalog.options) {
       if (!images[`../../../data/meal-options/images/${slot}/${id}.svg`]) {
         errors.push(`${slot}: missing image "${id}.svg"`);
       }
@@ -31,13 +28,14 @@ function checkImages(
 }
 
 function checkLinks(
-  days: Record<string, Record<MealType, string>>,
-  files: Record<MealType, { options: { id: string }[] }>,
+  days: Record<string, Day>,
+  files: CatalogIds,
 ): string[] {
   const errors: string[] = [];
-  for (const slot of Object.keys(files) as MealType[]) {
+  for (const [slot, catalog] of Object.entries(files)) {
+    if (!isMealType(slot)) throw new Error(`Unknown meal type "${slot}"`);
     const ids = new Set<string>();
-    for (const { id } of files[slot].options) {
+    for (const { id } of catalog.options) {
       if (ids.has(id)) errors.push(`${slot}: duplicate option "${id}"`);
       ids.add(id);
     }
@@ -56,7 +54,7 @@ describe('diet.json', () => {
   it('matches the diet schema', () => {
     const valid = validate(diet);
 
-    expect(valid, new Ajv().errorsText(validate.errors)).toBe(true);
+    expect(valid, dataSchema.errorsText(validate.errors)).toBe(true);
   });
 
   it('rejects a missing weekday', () => {
@@ -81,7 +79,7 @@ describe('diet.json', () => {
     const dish = { id: 'pan', title: 'Pan', description: 'Pan integral.' };
 
     it.each(Object.entries(catalogs))('validates %s.json', (_slot, catalog) => {
-      expect(validateOptions(catalog), ajv.errorsText(validateOptions.errors)).toBe(true);
+      expect(validateOptions(catalog), dataSchema.errorsText(validateOptions.errors)).toBe(true);
     });
 
     it('allows one or more options but not an empty catalog', () => {

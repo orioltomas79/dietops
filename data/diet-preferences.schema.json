@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Mi Dieta - diet instructions",
+  "title": "DietPreferences",
   "description": "Mandatory user instructions that AI agents must follow when generating or modifying the diet.",
   "type": "object",
   "required": ["instructions"],
